@@ -2,6 +2,51 @@
 
 Aplicação local em **JavaScript + Vite**, baseada em `MOS-Temporada-e-Economia (1).xlsx`. Não precisa de banco de dados. Os valores iniciais foram extraídos da planilha, sem modificá-la.
 
+## GitHub Pages: brincar direto no navegador
+
+A aplicação também tem uma versão **100% estática**, com roletas, resgates, drops, inventário, baús, regras e gráficos funcionando sem servidor Node.js ou API. Os sorteios e cálculos acontecem no navegador.
+
+O workflow [.github/workflows/pages.yml](.github/workflows/pages.yml) já está preparado para as branches `master` e `main`, publicando somente a branch padrão do repositório.
+
+1. Envie estas alterações ao repositório `MOS-gg/mos-lab`.
+2. No GitHub, abra **Settings → Pages → Build and deployment → Source → GitHub Actions**.
+3. Após um push na branch padrão, acompanhe **Actions → Publish MOS Lab to GitHub Pages**. Também é possível usar **Run workflow** na branch padrão.
+4. Quando terminar, abra a URL exibida pelo deployment. O endereço esperado deste repositório é `https://mos-gg.github.io/mos-lab/` (só fica disponível após ativar o Pages e concluir o primeiro deployment).
+
+O build usa caminhos relativos, funcionando tanto na raiz quanto em `/mos-lab/`. O artifact publicado contém somente `dist-pages/`. Os valores iniciais vêm de `data/defaults.json`; `data/state.json`, `data/profile.json`, planilha e backups locais não são incluídos no artifact. O código-fonte pode ser visível conforme a privacidade do repositório.
+
+### Como os dados são salvos
+
+- Alterações ficam em JSON no **localStorage deste navegador**, separadas por caminho do site.
+- Fechar e reabrir o site no mesmo navegador mantém regras e inventário, enquanto os dados do site forem preservados.
+- **Exportar JSON** baixa `mos-lab-backup.json`, com **regras e inventário completos**. Use **Importar JSON** em outro navegador/dispositivo para continuar o teste.
+- JSONs antigos contendo só regras continuam aceitos e preservam o inventário atual.
+- Não há sincronização automática entre dispositivos, nem gravação nos arquivos do repositório pelo Pages. Limpar dados do site ou usar outra sessão privada pode remover o teste local. Guarde um backup exportado.
+- Atualizações do site não sobrescrevem os testes já salvos. **Restaurar planilha** aplica os padrões publicados; o reset do perfil continua separado.
+- Dados inválidos e falta de espaço geram uma mensagem de erro; o aplicativo não diz que salvou quando a gravação falha. Um backup completo pode recuperar dados corrompidos.
+
+### Testar a versão estática localmente
+
+```powershell
+npm run dev:pages
+```
+
+Abra `http://127.0.0.1:5175`. Para conferir o artifact final:
+
+```powershell
+npm run build:pages
+npm run preview:pages
+```
+
+Abra `http://127.0.0.1:4175`. Para verificar a versão estática em um servidor que simula `/mos-lab/`, sem API:
+
+```powershell
+npm run build:pages
+npm run test:pages
+```
+
+O teste usa o Chrome já instalado e contextos de navegador isolados; não altera os JSONs em `data/`. O modo local original (`npm run dev` / `npm start`) continua usando os arquivos do servidor. Nesse modo, a importação de backup completo também restaura regras e perfil.
+
 ## Perfil de teste e painel atualizado
 
 A terceira guia, **Perfil de teste**, guarda o jogador fictício em `data/profile.json`, separado das projeções. Cada ação é calculada no servidor e gravada antes da confirmação na interface. Há backup em `data/profile.backup.json` e histórico das últimas 80 ações.

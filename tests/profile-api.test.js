@@ -39,6 +39,20 @@ test('API persiste ações simultâneas em fila, rejeita ações inválidas e ma
     const badConfig = await fetch(base + '/api/state', { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: '{"version":1}' });
     assert.equal(badConfig.status, 400);
     assert.equal((await (await action({ type: 'reset' })).json()).profile.liveClaims, 0);
+    const exportedBackup = { format: 'mos-lab-backup', version: 1, state, profile: structuredClone(current) };
+    const restored = await fetch(base + '/api/backup', { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(exportedBackup) });
+    assert.equal(restored.status, 200);
+    assert.equal((await (await fetch(base + '/api/profile')).json()).liveClaims, 8);
+    exportedBackup.profile.coins = -1;
+    assert.equal((await fetch(base + '/api/backup', { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(exportedBackup) })).status, 400);
+    assert.equal((await (await fetch(base + '/api/profile')).json()).liveClaims, 8);
+    exportedBackup.profile.coins = current.coins;
+    // Restore e resgates podem chegar juntos sem criar dependência circular na fila.
+    const batch = await Promise.all([
+      fetch(base + '/api/profile/actions', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{"type":"claim"}', signal: AbortSignal.timeout(3000) }),
+      fetch(base + '/api/backup', { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(exportedBackup), signal: AbortSignal.timeout(3000) }),
+    ]);
+    assert.ok(batch.every(response => response.status === 200));
   } finally {
     await new Promise(resolve => server.close(resolve));
     // Limpeza restrita ao diretório temporário criado por este teste.

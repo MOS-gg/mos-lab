@@ -4,6 +4,7 @@ import { resolve } from 'node:path';
 import { validateState } from './src/engine.js';
 import { migrateState, sameShape } from './src/schema.js';
 import { newProfile, applyProfileAction } from './src/profile-engine.js';
+import { parseBackup } from './src/backup.js';
 
 const dataDirectory = process.env.MOS_DATA_DIR || fileURLToPath(new URL('./data/', import.meta.url));
 export const DATA_PATH = resolve(dataDirectory, 'state.json');
@@ -28,12 +29,12 @@ async function readProfile(state) {
 
 export async function handleApi(req, res, next) {
   const pathname = new URL(req.url, 'http://localhost').pathname;
-  if (!['/api/state', '/api/defaults', '/api/profile', '/api/profile/actions'].includes(pathname)) return next();
+  if (!['/api/state', '/api/defaults', '/api/profile', '/api/profile/actions', '/api/backup'].includes(pathname)) return next();
   res.setHeader('Content-Type', 'application/json; charset=utf-8');
   res.setHeader('Cache-Control', 'no-store');
   const respond = (status, value) => { res.statusCode = status; res.end(JSON.stringify(value)); };
   try {
-    if (req.method === 'GET' && pathname !== '/api/profile/actions') {
+    if (req.method === 'GET' && ['/api/state', '/api/defaults', '/api/profile'].includes(pathname)) {
       await writeQueue;
       if (pathname === '/api/profile') {
         const operation = profileQueue.then(async () => readProfile(migrateState(JSON.parse(await readFile(DATA_PATH, 'utf8')))));
@@ -42,7 +43,7 @@ export async function handleApi(req, res, next) {
       }
       return respond(200, pathname === '/api/defaults' ? defaults : migrateState(JSON.parse(await readFile(DATA_PATH, 'utf8'))));
     }
-    if (!(req.method === 'PUT' && pathname === '/api/state') && !(req.method === 'POST' && pathname === '/api/profile/actions')) return respond(405, { error: 'Método não permitido.' });
+    if (!(req.method === 'PUT' && ['/api/state', '/api/backup'].includes(pathname)) && !(req.method === 'POST' && pathname === '/api/profile/actions')) return respond(405, { error: 'Método não permitido.' });
     if (!req.headers['content-type']?.includes('application/json')) return respond(415, { error: 'Envie application/json.' });
     const origin = req.headers.origin;
     if (origin && new URL(origin).host !== req.headers.host) return respond(403, { error: 'Origem não permitida.' });
@@ -53,10 +54,32 @@ export async function handleApi(req, res, next) {
     }
     let state;
     try { state = JSON.parse(Buffer.concat(chunks).toString('utf8')); } catch { return respond(400, { error: 'JSON inválido.' }); }
+    if (pathname === '/api/backup') {
+      let parsed;
+      try { parsed = parseBackup(state, defaults); } catch (error) { return respond(400, { error: error.message }); }
+      const previous = Promise.all([writeQueue, profileQueue]);
+      const operation = previous.then(async () => {
+        const beforeState = migrateState(JSON.parse(await readFile(DATA_PATH, 'utf8')));
+        const beforeProfile = await readProfile(beforeState);
+        const restored = { state: parsed.state, profile: parsed.profile || beforeProfile };
+        try {
+          await atomicWrite(DATA_PATH, restored.state);
+          await atomicWrite(PROFILE_PATH, restored.profile);
+        } catch (error) {
+          await atomicWrite(DATA_PATH, beforeState);
+          await atomicWrite(PROFILE_PATH, beforeProfile);
+          throw error;
+        }
+        return restored;
+      });
+      writeQueue = profileQueue = operation.catch(() => {});
+      return respond(200, await operation);
+    }
     if (pathname === '/api/profile/actions') {
       const action = state;
+      const pendingWrites = writeQueue;
       const operation = profileQueue.then(async () => {
-        await writeQueue;
+        await pendingWrites;
         const rules = migrateState(JSON.parse(await readFile(DATA_PATH, 'utf8')));
         const current = await readProfile(rules);
         let result;

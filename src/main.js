@@ -1,8 +1,10 @@
 import './style.css';
 import { SCENARIOS, METRICS, PERIODS, compute, absentDays, routineAbsentDays, clearExtraAbsences, levelAt, levelsFor, firstDay, rewardBreakdown, equivalentHours, quantities, simulate, questThresholds, weightedCoins, validateState } from './engine.js';
 import { renderChart, bindChart, renderLevelLegend } from './chart.js';
-import { migrateState, sameShape } from './schema.js';
+import { sameShape } from './schema.js';
 import { renderProfile } from './playground.js';
+import { dataClient, browserOnly } from './data-client.js';
+import { createBackup } from './backup.js';
 
 const app = document.querySelector('#app');
 const nf = new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 1 });
@@ -49,8 +51,8 @@ function updateSaveStatus() {
   const status = document.querySelector('#save-status');
   if (!status) return;
   status.classList.toggle('error', !!saveError);
-  status.title = saveError || 'Configuração gravada em data/state.json';
-  status.innerHTML = `${icon(saveError ? 'refresh' : savedRevision === revision ? 'check' : 'save', 15)}<span>${saveError || (saving ? 'Salvando…' : savedRevision === revision ? 'Salvo em JSON' : 'Alterações pendentes')}</span>`;
+  status.title = saveError || (browserOnly ? 'Dados salvos apenas neste navegador. Exporte o JSON para levar a outro dispositivo.' : 'Configuração gravada em data/state.json');
+  status.innerHTML = `${icon(saveError ? 'refresh' : savedRevision === revision ? 'check' : 'save', 15)}<span>${saveError || (saving ? 'Salvando…' : savedRevision === revision ? browserOnly ? 'Salvo no navegador' : 'Salvo em JSON' : 'Alterações pendentes')}</span>`;
   const button = document.querySelector('#save');
   if (button) button.disabled = saving;
 }
@@ -61,11 +63,9 @@ async function save() {
   saving = true;
   updateSaveStatus();
   const currentRevision = revision;
-  const snapshot = JSON.stringify(state);
+  const snapshot = structuredClone(state);
   try {
-    const response = await fetch('/api/state', { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: snapshot });
-    const body = await response.json();
-    if (!response.ok) throw new Error(body.error || 'Falha ao salvar.');
+    await dataClient.saveState(snapshot);
     savedRevision = currentRevision;
     saveError = '';
   } catch (error) { saveError = error.message; }
@@ -79,8 +79,8 @@ function shell() {
   app.innerHTML = `<header class="topbar"><a class="brand" href="#" aria-label="MOS.gg início">MOS<span>.gg</span><span class="brand-divider"></span><span class="brand-product">ECONOMIA & PROGRESSÃO</span></a><div class="top-actions"><span id="save-status" role="status" aria-live="polite"></span><button class="icon-button" id="export" title="Exportar configuração JSON" aria-label="Exportar JSON">${icon('download')}</button><button class="icon-button" id="import" title="Importar configuração JSON" aria-label="Importar JSON">${icon('upload')}</button><button class="button primary small" id="save">${icon('save', 16)} Salvar</button></div></header>
     <main><div class="page-heading"><div><div class="eyebrow">LABORATÓRIO MOS</div><h1>Temporada em perspectiva<span>.</span></h1><p>Uma mudança na rotina. Toda a temporada recalculada.</p></div><div class="season-badge">${icon('clock', 19)}<span>1 temporada<strong>120 dias <em>/ 4 meses</em></strong></span></div></div>
     <nav class="tabs" aria-label="Guias"><button data-tab="panel" class="active">${icon('grid', 18)} Simulador</button><button data-tab="rules">${icon('sliders', 18)} Regras & economia <span class="tab-count">14 blocos</span></button><button data-tab="profile">${icon('trophy', 18)} Perfil de teste</button><span class="tabs-note">Baseado na sua planilha Excel</span></nav>
-    <div id="notice" role="status" aria-live="polite"></div><div id="content"></div>
-    <footer><span>MOS.gg <b>/</b> Laboratório de temporada</span><span>Valores reativos · arquivo JSON local · sem banco de dados</span></footer></main>
+    ${browserOnly ? '<div class="storage-banner"><strong>Modo estático · GitHub Pages</strong><span>Salvo neste navegador. Para levar regras e inventário a outro dispositivo, exporte e importe o JSON.</span></div>' : ''}<div id="notice" role="status" aria-live="polite"></div><div id="content"></div>
+    <footer><span>MOS.gg <b>/</b> Laboratório de temporada</span><span>${browserOnly ? 'Salvamento neste navegador · backup JSON completo' : 'Valores reativos · arquivo JSON local · sem banco de dados'}</span></footer></main>
     <div id="toasts" class="toasts" role="status" aria-live="polite"></div><input id="import-file" type="file" accept=".json,application/json" hidden/><dialog id="reset-dialog"><h2>Restaurar a planilha?</h2><p>Isso substitui a configuração atual pelos valores originais importados. Exporte seu JSON antes se quiser guardar as alterações.</p><div class="dialog-actions"><button class="button" id="cancel-reset">Cancelar</button><button class="button primary" id="confirm-reset">Restaurar valores</button></div></dialog>`;
   document.querySelectorAll('[data-tab]').forEach(button => button.addEventListener('click', () => {
     activeTab = button.dataset.tab;
@@ -88,7 +88,11 @@ function shell() {
     renderContent();
   }));
   document.querySelector('#save').addEventListener('click', save);
-  document.querySelector('#export').addEventListener('click', () => download('mos-temporada.json', JSON.stringify(state, null, 2), 'application/json'));
+  document.querySelector('#export').title = 'Exportar backup JSON com regras e inventário';
+  document.querySelector('#export').addEventListener('click', () => {
+    if (profileBusy) { toast('Aguarde a ação', 'O inventário ainda está sendo atualizado. Exporte assim que a ação terminar.'); return; }
+    download('mos-lab-backup.json', JSON.stringify(createBackup(state, profile), null, 2), 'application/json');
+  });
   document.querySelector('#import').addEventListener('click', () => document.querySelector('#import-file').click());
   document.querySelector('#import-file').addEventListener('change', importFile);
   document.querySelector('#cancel-reset').addEventListener('click', () => document.querySelector('#reset-dialog').close());
@@ -106,7 +110,7 @@ function renderContent(preserveFocus = false) {
     if (details.open) { view.open.add(id); view.open.delete('closed:' + id); }
     else { view.open.delete(id); view.open.add('closed:' + id); }
   });
-  document.querySelector('#content').innerHTML = activeTab === 'panel' ? renderPanel() : activeTab === 'rules' ? renderRules() : renderProfile(state, profile, profileBusy);
+  document.querySelector('#content').innerHTML = activeTab === 'panel' ? renderPanel() : activeTab === 'rules' ? renderRules() : renderProfile(state, profile, profileBusy, browserOnly);
   bindContent();
   if (focused) {
     const replacement = [...document.querySelectorAll('[data-path]')].find(input => input.dataset.path === focused);
@@ -228,7 +232,7 @@ function renderRules() {
   const roulette = `<div class="two-fields">${['common', 'premium'].map(type => `<div><h3>${type === 'common' ? 'Comum' : 'Premium'} · ${fmt(weightedCoins(state.roulette[type]))} moedas / giro</h3>${editableTable('roulette.' + type, state.roulette[type], [['name', 'Resultado', { readonly: true }], ['weight', 'Peso'], ['coins', 'Moedas'], ['chest', 'Baú entregue', { choices: [['none', 'Nenhum'], ['normal', 'Normal'], ['rare', 'Raro'], ['epic', 'Épico']] }]])}</div>`).join('')}</div><p class="footnote">Chance = peso ÷ soma dos pesos. Peso zero desliga a opção. Um giro paga um único prêmio. Não entra no saldo de tickets ou nas curvas.</p>`;
   const chest = `<div class="form-grid">${field('Resgates por tentativa', number('chests.claimsPerAttempt', state.chests.claimsPerAttempt, { min: 1, step: 1 }))}${field('Chance de baú (%)', number('chests.chance', state.chests.chance, { percent: true, max: 100 }))}${field('Normais para 1 raro', number('chests.normalToRare', state.chests.normalToRare, { min: 1, step: 1 }))}${field('Raros para 1 épico', number('chests.rareToLegendary', state.chests.rareToLegendary, { min: 1, step: 1 }))}</div>${editableTable('chests.rarities', state.chests.rarities, [['name', 'Baú', { readonly: true }], ['common', 'Comum (%)', { percent: true, max: 100 }], ['rare', 'Raro (%)', { percent: true, max: 100 }], ['legendary', 'Lendário (%)', { percent: true, max: 100 }]])}<div class="goal-note">1 épico = <strong>${fmt(state.chests.normalToRare * state.chests.rareToLegendary)} baús normais</strong><span>Fusão consome os baús de origem; não é aplicada automaticamente ao estoque.</span></div>${state.chests.rarities.some(r => Math.abs(r.common + r.rare + r.legendary - 1) > 0.00001) ? '<p class="warning">As chances de cada baú devem somar 100%. Ajuste as taxas antes de usar as estimativas de materiais.</p>' : ''}<p class="footnote">Parâmetros propostos na planilha. As tentativas reiniciam por dia ativo e não incluem Idle.</p>`;
   const craftColumns = [['name', 'Material', { readonly: true }], ['rarity', 'Raridade', { readonly: true }], ...['coins', 'xp', 'mmr'].flatMap((metric, index) => ['Common', 'Rare', 'Legendary'].map((rarity, r) => [metric + rarity, `${['Avareza', 'Opulência', 'Prestígio'][index]} ${['comum', 'rara', 'lend.'][r]}`]))];
-  return `<div class="rules-heading"><div><h2>As regras do jogo.</h2><p>Mesma estrutura da planilha. Abra uma categoria e ajuste os valores.</p></div><button class="button small" id="reset">${icon('refresh', 16)} Restaurar planilha</button></div><div class="rules-note">${icon('bolt', 18)} Os campos lilás são editáveis. Alterações recalculam o simulador e são salvas no JSON automaticamente.</div>
+  return `<div class="rules-heading"><div><h2>As regras do jogo.</h2><p>Mesma estrutura da planilha. Abra uma categoria e ajuste os valores.</p></div><button class="button small" id="reset">${icon('refresh', 16)} Restaurar planilha</button></div><div class="rules-note">${icon('bolt', 18)} Os campos lilás são editáveis. Alterações recalculam o simulador e são salvas ${browserOnly ? 'neste navegador' : 'no JSON'} automaticamente.</div>
     ${section('rule-global', 'Temporada & parâmetros gerais', 'Curva de XP, tempo de resgate e MMR diário.', global, '120 dias', true)}
     ${section('rule-actions', 'Recompensas por ação', 'Valores unitários e quantidades da rotina hipotética.', editableTable('actions', state.actions, cols) + '<p class="footnote">A coluna Qtd. padrão define as rotinas Sem Idle e Com Idle. As quantidades do Painel são independentes. Taskboard e Quest são médias por ação; as recompensas automáticas são opcionais no Simulador.</p>', '7 ações', true)}
     ${section('rule-levels', 'Níveis & curvas de XP', 'Metas acumuladas e multiplicadores de cada nível.', editableTable('levels', state.levels, levelCols), '9 níveis', true)}
@@ -317,11 +321,16 @@ async function importFile(event) {
   if (!file) return;
   try {
     if (file.size > 512_000) throw new Error('Use um JSON de até 512 KB.');
-    const imported = migrateState(JSON.parse(await file.text()));
-    if (!sameShape(imported, defaults)) throw new Error('Estrutura incompatível. Use um JSON exportado pela aplicação.');
-    const errors = validateState(imported);
-    if (errors.length) throw new Error(errors[0]);
-    state = imported; changed(); notice('Configuração importada. O salvamento em JSON será automático.');
+    if (profileBusy) throw new Error('Aguarde a ação de inventário terminar antes de importar.');
+    const input = JSON.parse(await file.text());
+    clearTimeout(saveTimer);
+    while (saving) await new Promise(resolve => setTimeout(resolve, 50));
+    clearTimeout(saveTimer);
+    const restored = await dataClient.restore(input);
+    state = restored.state; profile = restored.profile;
+    revision++; savedRevision = revision; saveError = '';
+    results = compute(state); renderContent(); updateSaveStatus();
+    notice(input.format === 'mos-lab-backup' ? 'Regras e inventário importados e salvos.' : 'Configuração importada e salva. Inventário atual preservado.');
   } catch (error) { notice('Não foi possível importar: ' + error.message, true); }
   event.target.value = '';
 }
@@ -342,14 +351,12 @@ async function performProfileAction(action) {
     while (saving) await new Promise(resolve => setTimeout(resolve, 50));
     if (revision !== savedRevision) await save();
     if (saveError || revision !== savedRevision) throw new Error('Salve as regras antes de testar o inventário. ' + saveError);
-    const [response] = await Promise.all([
-      fetch('/api/profile/actions', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(action) }),
+    const [result] = await Promise.all([
+      dataClient.action(action),
       ...(action.type === 'spin' ? [new Promise(resolve => setTimeout(resolve, 950))] : []),
     ]);
-    const result = await response.json();
-    if (!response.ok) throw new Error(result.error || 'Não foi possível concluir a ação.');
     profile = result.profile;
-    toast(result.event.title, result.event.message + ' · Salvo no JSON.', result.event.rarity);
+    toast(result.event.title, result.event.message + (browserOnly ? ' · Salvo neste navegador.' : ' · Salvo no JSON.'), result.event.rarity);
   } catch (error) { toast('Ação não concluída', error.message, 'error'); }
   finally { profileBusy = null; renderContent(); }
 }
@@ -359,16 +366,23 @@ window.addEventListener('beforeunload', event => {
 async function load() {
   app.innerHTML = '<div class="loading"><span class="loading-logo">MOS<span>.gg</span></span><p>Preparando seu laboratório…</p></div>';
   try {
-    const responses = await Promise.all([fetch('/api/state'), fetch('/api/defaults'), fetch('/api/profile')]);
-    if (responses.some(response => !response.ok)) throw new Error('Não foi possível ler a configuração do servidor.');
-    [state, defaults, profile] = await Promise.all(responses.map(response => response.json()));
-    if (!sameShape(state, defaults)) throw new Error('O arquivo data/state.json está incompleto. Confira o backup ou restaure usando data/defaults.json.');
+    ({ state, defaults, profile } = await dataClient.load());
+    if (!sameShape(state, defaults)) throw new Error(browserOnly ? 'Os dados deste navegador estão incompletos. Importe um backup.' : 'O arquivo data/state.json está incompleto. Confira o backup ou restaure usando data/defaults.json.');
     const errors = validateState(state);
     if (errors.length) throw new Error(errors[0]);
     results = compute(state); shell(); renderContent();
   } catch (error) {
-    app.innerHTML = `<div class="loading"><h1>Não foi possível abrir o simulador.</h1><p>${escape(error.message)}</p><p>Execute <code>npm run dev</code> ou <code>npm run build</code> e <code>npm start</code> na pasta do projeto.</p><button class="button primary" id="retry">Tentar novamente</button></div>`;
+    app.innerHTML = `<div class="loading"><h1>Não foi possível abrir o simulador.</h1><p>${escape(error.message)}</p>${browserOnly ? '<p>Os dados existentes foram preservados. Você pode importar um backup JSON completo para recuperá-los.</p><label class="button">Recuperar backup JSON<input id="recover-backup" type="file" accept=".json,application/json" hidden/></label><p id="recovery-error" role="alert"></p>' : '<p>Execute <code>npm run dev</code> ou <code>npm run build</code> e <code>npm start</code> na pasta do projeto.</p>'}<button class="button primary" id="retry">Tentar novamente</button></div>`;
     document.querySelector('#retry').addEventListener('click', load);
+    document.querySelector('#recover-backup')?.addEventListener('change', async event => {
+      try {
+        const file = event.target.files[0]; if (!file) return;
+        if (file.size > 512_000) throw new Error('Use um backup de até 512 KB.');
+        const backup = JSON.parse(await file.text());
+        if (backup.format !== 'mos-lab-backup') throw new Error('A recuperação precisa de um backup completo, com regras e inventário.');
+        await dataClient.restore(backup); await load();
+      } catch (error) { document.querySelector('#recovery-error').textContent = error.message; }
+    });
   }
 }
 load();
