@@ -1,0 +1,108 @@
+# MOS.gg · Laboratório de temporada
+
+Aplicação local em **JavaScript + Vite**, baseada em `MOS-Temporada-e-Economia (1).xlsx`. Não precisa de banco de dados. Os valores iniciais foram extraídos da planilha, sem modificá-la.
+
+## Perfil de teste e painel atualizado
+
+A terceira guia, **Perfil de teste**, guarda o jogador fictício em `data/profile.json`, separado das projeções. Cada ação é calculada no servidor e gravada antes da confirmação na interface. Há backup em `data/profile.backup.json` e histórico das últimas 80 ações.
+
+- **Resgatar live:** paga uma ação Assistir, usando os multiplicadores do nível atual do perfil; tenta sortear emoji/item por resgate e baú normal a cada grupo configurado de resgates. Não soma MMR base diário ou poção. Cada emoji/item repetido aumenta a quantidade no inventário.
+- **Roletas:** normal e premium usam os pesos de Regras, descontam o custo por giro e entregam um único resultado. A normal contém baú normal; a premium contém baú raro. Os setores mostram as probabilidades, e a roda termina no prêmio sorteado.
+- **Abrir baú:** consome um baú normal, raro ou épico e sorteia um material de craft, segundo as taxas da tabela. As chances precisam somar 100%.
+- **Combinar:** consome a quantidade configurada de baús normais para produzir um raro, ou de raros para produzir um épico. Não existe categoria acima de épico.
+- **Resetar pseudo inventário:** reinicia XP, MMR, resgates, itens, materiais e histórico; moedas e baús voltam aos saldos iniciais das Regras.
+
+Os novos blocos **Drop de emojis & itens por resgate** e **Perfil de teste & custos das roletas** editam chance de drop, pesos, raridades, custos e saldos iniciais. Foram propostos inicialmente 20% de chance de item, pesos de raridade 70/22/7/1, 50.000 moedas fictícias, 4 baús normais, 2 raros e 1 épico; os giros custam 100/1.000 moedas. São parâmetros de teste para ajustar, sem valor real.
+
+Em **Sua rotina**, dias de falta por mês definem a base do calendário; os campos mensais podem substituir a quantidade no modo de distribuição, e os cliques no calendário adicionam faltas extras à base. **Limpar faltas** apaga ajustes mensais e extras, preserva o campo da rotina e retorna à distribuição no fim do mês. Para zerar tudo, zere também o campo da rotina. O nível de referência fica na rotina; o dia de teste e uma calculadora independente de moedas ficam ao lado. O gráfico maior aparece abaixo, com legendas de nível ocultáveis e valores da curva ativa.
+
+Ganhos aparecem em quatro grupos de período. XP usa azul, moedas amarelo e MMR verde. Níveis alcançados ficam verdes; metas fora da temporada, vermelhas. O Diário mostra os 120 dias com filtros de rotina/situação. As visualizações de horas de farm e de poções possíveis foram removidas; receitas seguem editáveis em Regras.
+
+JSONs antigos são migrados preservando suas configurações. As cópias anteriores à atualização ficam em `data/*.v1.backup.json`. Para testes isolados, o servidor aceita `MOS_DATA_DIR` apontando para uma pasta com `state.json` e `profile.json`.
+
+## Executar
+
+Requer Node.js 20.19+ ou 22.12+.
+
+```powershell
+npm install
+npm run dev
+```
+
+Abra **http://127.0.0.1:5173**. O terminal precisa continuar aberto para ler e gravar o JSON.
+
+Para executar a versão compilada, com a mesma persistência:
+
+```powershell
+npm run build
+npm start
+```
+
+Abra **http://127.0.0.1:4173**. A pasta `dist` sozinha não grava arquivos; use o servidor fornecido.
+
+## Usar
+
+- **Simulador:** rotina editável, três cenários, ganhos diários/semanais/mensais/120 dias, calendário de faltas e curvas de XP, moedas, MMR ou níveis. Clique nas legendas para ocultar rotinas. Linhas contínuas são o ideal sem faltas; tracejadas aplicam as faltas.
+- **Regras & economia:** 14 blocos expansíveis com parâmetros gerais, ações, níveis, Idle, Taskboard, quests, drops, poções, roletas, tickets, baús, craft, drops de itens e regras do perfil.
+- **Outros blocos do Simulador:** metas por nível, dia de teste, tickets, Taskboard normal/VIP, quests, baús, materiais, receitas e diário de 120 dias exportável em CSV.
+- Os campos lilás recalculam imediatamente. O salvamento ocorre automaticamente após uma breve pausa; o botão **Salvar** antecipa a gravação. O status superior confirma sucesso ou informa erro.
+- Os botões superiores exportam/importam a configuração em JSON. Em Regras, **Restaurar planilha** retorna aos valores originais após confirmação.
+
+## Persistência
+
+- `data/state.json`: configuração atual, lida ao abrir a aplicação e gravada pelo servidor.
+- `data/defaults.json`: valores originais importados, usados na restauração.
+- `data/state.backup.json`: cópia anterior à última gravação bem-sucedida.
+
+A gravação usa arquivo temporário e renomeação, com fila para evitar sobreposição. Um JSON incompleto ou inválido é rejeitado. Para alterar `state.json` manualmente, feche a aplicação antes e preserve sua estrutura. Não há sincronização automática entre abas abertas; use uma aba por vez.
+
+## Regras do cálculo
+
+1. Uma temporada tem 120 dias; cada mês tem 30.
+2. **Painel** usa sua rotina. **Sem Idle** usa as quantidades padrão em Regras. **Com Idle** usa as mesmas quantidades com Idle adicional.
+3. O nível no início do dia define os multiplicadores de XP/moedas e o MMR base diário. As curvas podem ser antiga, 4 meses ou ajustável.
+4. Idle usa faixas marginais: inicialmente 4 h a 100%, 2 h a 50% e 2 h a 25%.
+5. Faltas interrompem ganhos e descontam a porcentagem configurada do XP acumulado até a véspera, inclusive em dias consecutivos. Não removem moedas/MMR anteriores.
+6. Drop e poção entram somente no Painel. O drop repete o dia escolhido e não recebe multiplicador de nível. A poção usa primeiro follows e depois lives, até o limite de usos.
+7. O nível de referência é usado no dia de teste. O início da temporada só muda quando você escolhe começar nesse nível. O XP fixo opcional substitui somente o ganho básico diário de XP do Painel.
+8. Taskboard e quests automáticos são opcionais, desligados inicialmente para reproduzir o Simulador original. O Taskboard normal recebe tarefas comuns e repete a menor para completar vagas; o VIP usa a média de sorteio sem reposição. Metas verificam a atividade do dia. Quests pagam cada etapa uma vez; faltas preservam progresso. São prêmios fixos adicionais, sem bônus de nível.
+9. Médias manuais de Taskboard/Quest e prêmios automáticos são aditivos. A interface avisa quando ambos estiverem ligados.
+10. No Simulador, roletas, baús e craft são estimativas separadas das curvas. No Perfil de teste, ações alteram o inventário real do JSON. As chances de cada raridade de baú devem somar 100%. Materiais da mesma raridade têm chances iguais. Fusão só é aplicada ao usar o botão Combinar.
+11. Poder de compra de tickets e quantidades de craft são alternativas independentes usando todo o saldo/estoque. Não devem ser somadas.
+12. Compras de emojis não descontam moedas automaticamente. Emblemas VIP e Área VIP estão documentados; os emblemas não são somados ao MMR diário, como na planilha. Mercado de materiais não confirmado permanece informativo.
+
+## Verificar
+
+```powershell
+npm test
+npm run build
+```
+
+Os testes comparam XP, moedas e MMR com os valores armazenados no Excel para os três cenários nos dias 1, 7, 30 e 120; também cobrem faltas, níveis, Idle, quests, roletas e validação.
+
+Com o servidor de desenvolvimento ativo e Google Chrome instalado:
+
+```powershell
+npm run test:ui
+```
+
+O teste de navegador altera temporariamente configuração e perfil, verifica gravação em disco e restaura o estado anterior ao terminar. Prefira uma instância separada com `MOS_DATA_DIR` e `APP_URL`; assim não interfere nos dados em uso. Capturas são criadas em `test-results/`.
+
+Para repetir a importação inicial da planilha, com Python 3:
+
+```powershell
+python scripts/import_excel.py
+```
+
+O importador atualiza os padrões e as referências de teste, preservando `state.json` se ele já existir. Alterar o Excel não sincroniza automaticamente a aplicação.
+
+## Arquivos principais
+
+- `src/engine.js`: simulação, níveis, faltas, Taskboard e quests.
+- `src/main.js`: interface e editores.
+- `src/chart.js`: gráfico SVG interativo, sem biblioteca adicional.
+- `src/style.css`: tema escuro e layout responsivo.
+- `api.mjs`: leitura, validação e gravação do JSON.
+- `vite.config.js`: servidor local da API durante o desenvolvimento.
+- `server.mjs`: servidor da versão compilada.
+- `scripts/import_excel.py`: importação inicial usando somente a biblioteca padrão do Python.

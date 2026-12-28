@@ -1,0 +1,1053 @@
+{
+  "version": 1,
+  "panel": {
+    "referenceLevel": "Madeira",
+    "startMode": "zero",
+    "fixedXp": null,
+    "counts": {
+      "follow": 10,
+      "watch": 30,
+      "raid": 1,
+      "daily": 1,
+      "ead": 0,
+      "task": 0,
+      "quest": 0
+    },
+    "idleHours": 8,
+    "dropEnabled": true,
+    "dropDay": 1,
+    "potion": "10% moedas",
+    "autoTasks": "off",
+    "autoQuests": false,
+    "profile": false,
+    "emojiBuys": 0,
+    "emojiDonations": 0,
+    "distinctDonations": 0,
+    "absenceDays": 2,
+    "coinTestBase": 1000
+  },
+  "absence": {
+    "mode": "end",
+    "perMonth": [
+      null,
+      null,
+      null,
+      null
+    ],
+    "penalty": 0.02,
+    "manualDays": []
+  },
+  "settings": {
+    "curve": "adjustable",
+    "baseMmr": true,
+    "secretAutomatic": false,
+    "minutesPerClaim": 15,
+    "hoursPerDay": 24,
+    "taskAccessXp": 0,
+    "tasksPerDay": 12
+  },
+  "actions": [
+    {
+      "id": "follow",
+      "name": "Seguir",
+      "xp": 30,
+      "coins": 18,
+      "mmr": 6,
+      "quantity": 10
+    },
+    {
+      "id": "watch",
+      "name": "Assistir",
+      "xp": 20,
+      "coins": 100,
+      "mmr": 15,
+      "quantity": 60
+    },
+    {
+      "id": "raid",
+      "name": "Raid",
+      "xp": 20,
+      "coins": 50,
+      "mmr": 30,
+      "quantity": 1
+    },
+    {
+      "id": "daily",
+      "name": "Missão diária",
+      "xp": 30,
+      "coins": 1000,
+      "mmr": 200,
+      "quantity": 1
+    },
+    {
+      "id": "ead",
+      "name": "EAD",
+      "xp": 50,
+      "coins": 100,
+      "mmr": 40,
+      "quantity": 1
+    },
+    {
+      "id": "task",
+      "name": "Taskboard",
+      "xp": 0,
+      "coins": 0,
+      "mmr": 0,
+      "quantity": 12
+    },
+    {
+      "id": "quest",
+      "name": "Quest",
+      "xp": 0,
+      "coins": 0,
+      "mmr": 0,
+      "quantity": 0
+    }
+  ],
+  "levels": [
+    {
+      "name": "Madeira",
+      "old": 0,
+      "season": 0,
+      "adjustable": 0,
+      "baseMmr": 10,
+      "coinMultiplier": 1,
+      "xpMultiplier": 1
+    },
+    {
+      "name": "Bronze",
+      "old": 1000,
+      "season": 1000,
+      "adjustable": 5000,
+      "baseMmr": 30,
+      "coinMultiplier": 1.1,
+      "xpMultiplier": 1
+    },
+    {
+      "name": "Prata",
+      "old": 5000,
+      "season": 4000,
+      "adjustable": 20000,
+      "baseMmr": 40,
+      "coinMultiplier": 1.2,
+      "xpMultiplier": 1
+    },
+    {
+      "name": "Ouro",
+      "old": 15000,
+      "season": 10000,
+      "adjustable": 45000,
+      "baseMmr": 50,
+      "coinMultiplier": 1.4,
+      "xpMultiplier": 1
+    },
+    {
+      "name": "Platina",
+      "old": 35000,
+      "season": 20000,
+      "adjustable": 60000,
+      "baseMmr": 60,
+      "coinMultiplier": 1.4,
+      "xpMultiplier": 1
+    },
+    {
+      "name": "Diamante",
+      "old": 75000,
+      "season": 35000,
+      "adjustable": 82500,
+      "baseMmr": 70,
+      "coinMultiplier": 1.5,
+      "xpMultiplier": 1
+    },
+    {
+      "name": "Mestre",
+      "old": 150000,
+      "season": 50000,
+      "adjustable": 100000,
+      "baseMmr": 80,
+      "coinMultiplier": 1.6,
+      "xpMultiplier": 1
+    },
+    {
+      "name": "Desafiante",
+      "old": 300000,
+      "season": 70000,
+      "adjustable": 150000,
+      "baseMmr": 150,
+      "coinMultiplier": 1.7,
+      "xpMultiplier": 1
+    },
+    {
+      "name": "Secreto",
+      "old": 600000,
+      "season": null,
+      "adjustable": null,
+      "baseMmr": 150,
+      "coinMultiplier": 1.8,
+      "xpMultiplier": 1
+    }
+  ],
+  "idle": {
+    "xp": 50,
+    "coins": 70,
+    "mmr": 48,
+    "hours": 8,
+    "tiers": [
+      {
+        "name": "Primeiras 4 h",
+        "hours": 4,
+        "rate": 1
+      },
+      {
+        "name": "De 4 a 6 h",
+        "hours": 2,
+        "rate": 0.5
+      },
+      {
+        "name": "De 6 a 8 h",
+        "hours": 2,
+        "rate": 0.25
+      }
+    ]
+  },
+  "drops": [
+    {
+      "day": 1,
+      "xp": 10,
+      "coins": 10,
+      "mmr": 10,
+      "normalChest": 0,
+      "rareChest": 0
+    },
+    {
+      "day": 2,
+      "xp": 11,
+      "coins": 11,
+      "mmr": 11,
+      "normalChest": 0,
+      "rareChest": 0
+    },
+    {
+      "day": 3,
+      "xp": 13,
+      "coins": 12,
+      "mmr": 13,
+      "normalChest": 0,
+      "rareChest": 0
+    },
+    {
+      "day": 4,
+      "xp": 15,
+      "coins": 13,
+      "mmr": 15,
+      "normalChest": 0,
+      "rareChest": 0
+    },
+    {
+      "day": 5,
+      "xp": 17,
+      "coins": 14,
+      "mmr": 17,
+      "normalChest": 0,
+      "rareChest": 0
+    },
+    {
+      "day": 6,
+      "xp": 19,
+      "coins": 15,
+      "mmr": 19,
+      "normalChest": 0,
+      "rareChest": 0
+    },
+    {
+      "day": 7,
+      "xp": 20,
+      "coins": 15,
+      "mmr": 20,
+      "normalChest": 0,
+      "rareChest": 1
+    }
+  ],
+  "potions": [
+    {
+      "name": "Nenhuma",
+      "xp": 0,
+      "coins": 0,
+      "mmr": 0,
+      "uses": 0
+    },
+    {
+      "name": "10% moedas",
+      "xp": 0,
+      "coins": 0.1,
+      "mmr": 0,
+      "uses": 30
+    },
+    {
+      "name": "20% moedas",
+      "xp": 0,
+      "coins": 0.2,
+      "mmr": 0,
+      "uses": 30
+    },
+    {
+      "name": "30% moedas",
+      "xp": 0,
+      "coins": 0.3,
+      "mmr": 0,
+      "uses": 30
+    },
+    {
+      "name": "2× moedas",
+      "xp": 0,
+      "coins": 1,
+      "mmr": 0,
+      "uses": 30
+    },
+    {
+      "name": "10% XP",
+      "xp": 0.1,
+      "coins": 0,
+      "mmr": 0,
+      "uses": 30
+    },
+    {
+      "name": "20% XP",
+      "xp": 0.2,
+      "coins": 0,
+      "mmr": 0,
+      "uses": 30
+    },
+    {
+      "name": "30% XP",
+      "xp": 0.3,
+      "coins": 0,
+      "mmr": 0,
+      "uses": 30
+    },
+    {
+      "name": "2× XP",
+      "xp": 1,
+      "coins": 0,
+      "mmr": 0,
+      "uses": 30
+    },
+    {
+      "name": "20% MMR",
+      "xp": 0,
+      "coins": 0,
+      "mmr": 0.2,
+      "uses": 30
+    },
+    {
+      "name": "30% MMR",
+      "xp": 0,
+      "coins": 0,
+      "mmr": 0.3,
+      "uses": 30
+    },
+    {
+      "name": "2× MMR",
+      "xp": 0,
+      "coins": 0,
+      "mmr": 1,
+      "uses": 30
+    }
+  ],
+  "taskboard": [
+    {
+      "name": "Live • resgates",
+      "target": 1,
+      "normalMmr": 10,
+      "normalCoins": 10,
+      "normalXp": 10,
+      "vipMmr": null,
+      "vipCoins": null,
+      "vipXp": null
+    },
+    {
+      "name": "Live • resgates",
+      "target": 5,
+      "normalMmr": 20,
+      "normalCoins": 50,
+      "normalXp": 20,
+      "vipMmr": 20,
+      "vipCoins": 100,
+      "vipXp": 40
+    },
+    {
+      "name": "Live • resgates",
+      "target": 8,
+      "normalMmr": 25,
+      "normalCoins": 80,
+      "normalXp": 25,
+      "vipMmr": null,
+      "vipCoins": null,
+      "vipXp": null
+    },
+    {
+      "name": "Live • resgates",
+      "target": 15,
+      "normalMmr": 30,
+      "normalCoins": 100,
+      "normalXp": 30,
+      "vipMmr": 45,
+      "vipCoins": 250,
+      "vipXp": 90
+    },
+    {
+      "name": "Live • resgates",
+      "target": 40,
+      "normalMmr": null,
+      "normalCoins": null,
+      "normalXp": null,
+      "vipMmr": 70,
+      "vipCoins": 500,
+      "vipXp": 140
+    },
+    {
+      "name": "Comprar emojis",
+      "target": 10,
+      "normalMmr": null,
+      "normalCoins": null,
+      "normalXp": null,
+      "vipMmr": 10,
+      "vipCoins": 100,
+      "vipXp": 20
+    },
+    {
+      "name": "Comprar emojis",
+      "target": 25,
+      "normalMmr": null,
+      "normalCoins": null,
+      "normalXp": null,
+      "vipMmr": 30,
+      "vipCoins": 350,
+      "vipXp": 60
+    },
+    {
+      "name": "Doar emojis",
+      "target": 10,
+      "normalMmr": 10,
+      "normalCoins": 50,
+      "normalXp": 10,
+      "vipMmr": 20,
+      "vipCoins": 150,
+      "vipXp": 40
+    },
+    {
+      "name": "Doar emojis",
+      "target": 15,
+      "normalMmr": null,
+      "normalCoins": null,
+      "normalXp": null,
+      "vipMmr": 25,
+      "vipCoins": 200,
+      "vipXp": 50
+    },
+    {
+      "name": "Doar emojis",
+      "target": 20,
+      "normalMmr": 15,
+      "normalCoins": 80,
+      "normalXp": 15,
+      "vipMmr": null,
+      "vipCoins": null,
+      "vipXp": null
+    },
+    {
+      "name": "Doar emojis",
+      "target": 25,
+      "normalMmr": 20,
+      "normalCoins": 100,
+      "normalXp": 20,
+      "vipMmr": null,
+      "vipCoins": null,
+      "vipXp": null
+    },
+    {
+      "name": "Doações distintas",
+      "target": 5,
+      "normalMmr": null,
+      "normalCoins": null,
+      "normalXp": null,
+      "vipMmr": 10,
+      "vipCoins": 100,
+      "vipXp": 20
+    },
+    {
+      "name": "Doações distintas",
+      "target": 15,
+      "normalMmr": null,
+      "normalCoins": null,
+      "normalXp": null,
+      "vipMmr": 20,
+      "vipCoins": 150,
+      "vipXp": 40
+    },
+    {
+      "name": "Follows",
+      "target": 5,
+      "normalMmr": 10,
+      "normalCoins": 20,
+      "normalXp": 10,
+      "vipMmr": 10,
+      "vipCoins": 50,
+      "vipXp": 20
+    },
+    {
+      "name": "Follows",
+      "target": 10,
+      "normalMmr": 20,
+      "normalCoins": 40,
+      "normalXp": 20,
+      "vipMmr": null,
+      "vipCoins": null,
+      "vipXp": null
+    },
+    {
+      "name": "Follows",
+      "target": 15,
+      "normalMmr": 25,
+      "normalCoins": 60,
+      "normalXp": 25,
+      "vipMmr": 25,
+      "vipCoins": 150,
+      "vipXp": 50
+    },
+    {
+      "name": "Follows",
+      "target": 20,
+      "normalMmr": 30,
+      "normalCoins": 80,
+      "normalXp": 30,
+      "vipMmr": null,
+      "vipCoins": null,
+      "vipXp": null
+    },
+    {
+      "name": "Follows",
+      "target": 25,
+      "normalMmr": null,
+      "normalCoins": null,
+      "normalXp": null,
+      "vipMmr": 35,
+      "vipCoins": 250,
+      "vipXp": 70
+    }
+  ],
+  "quests": [
+    {
+      "name": "Desbravador 1",
+      "activity": "Follows",
+      "target": 20,
+      "xp": 0,
+      "coins": 0
+    },
+    {
+      "name": "Desbravador 2",
+      "activity": "Follows",
+      "target": 100,
+      "xp": 300,
+      "coins": 2500
+    },
+    {
+      "name": "Desbravador 3",
+      "activity": "Follows",
+      "target": 500,
+      "xp": 300,
+      "coins": 2500
+    },
+    {
+      "name": "Desbravador 4",
+      "activity": "Follows",
+      "target": 1000,
+      "xp": 300,
+      "coins": 2500
+    },
+    {
+      "name": "Desbravador 5",
+      "activity": "Follows",
+      "target": 2000,
+      "xp": 300,
+      "coins": 2500
+    },
+    {
+      "name": "De Olho 1",
+      "activity": "Live (h)",
+      "target": 2,
+      "xp": 0,
+      "coins": 0
+    },
+    {
+      "name": "De Olho 2",
+      "activity": "Live (h)",
+      "target": 2,
+      "xp": 300,
+      "coins": 2500
+    },
+    {
+      "name": "De Olho 3",
+      "activity": "Live (h)",
+      "target": 2,
+      "xp": 300,
+      "coins": 2500
+    },
+    {
+      "name": "De Olho 4",
+      "activity": "Live (h)",
+      "target": 2,
+      "xp": 300,
+      "coins": 2500
+    },
+    {
+      "name": "De Olho 5",
+      "activity": "Live (h)",
+      "target": 2,
+      "xp": 300,
+      "coins": 2500
+    },
+    {
+      "name": "Ajudinha 1",
+      "activity": "Raids",
+      "target": 1,
+      "xp": 0,
+      "coins": 0
+    },
+    {
+      "name": "Ajudinha 2",
+      "activity": "Raids",
+      "target": 1,
+      "xp": 300,
+      "coins": 2500
+    },
+    {
+      "name": "Ajudinha 3",
+      "activity": "Raids",
+      "target": 1,
+      "xp": 300,
+      "coins": 2500
+    },
+    {
+      "name": "Ajudinha 4",
+      "activity": "Raids",
+      "target": 1,
+      "xp": 300,
+      "coins": 2500
+    },
+    {
+      "name": "Ajudinha 5",
+      "activity": "Raids",
+      "target": 1,
+      "xp": 300,
+      "coins": 2500
+    },
+    {
+      "name": "Celebridade 1",
+      "activity": "Perfil",
+      "target": 1,
+      "xp": 0,
+      "coins": 0
+    }
+  ],
+  "tickets": {
+    "followPrice": 10,
+    "livePrice": 100,
+    "vipDiscount": 0.3
+  },
+  "chests": {
+    "claimsPerAttempt": 4,
+    "chance": 1,
+    "normalToRare": 2,
+    "rareToLegendary": 2,
+    "rarities": [
+      {
+        "name": "Normal",
+        "common": 0.85,
+        "rare": 0.14,
+        "legendary": 0.01
+      },
+      {
+        "name": "Raro",
+        "common": 0.45,
+        "rare": 0.48,
+        "legendary": 0.07
+      },
+      {
+        "name": "Épico",
+        "common": 0.15,
+        "rare": 0.4,
+        "legendary": 0.45
+      }
+    ]
+  },
+  "roulette": {
+    "common": [
+      {
+        "name": "Mamou",
+        "weight": 3,
+        "coins": 0,
+        "chest": "none"
+      },
+      {
+        "name": "100 moedas",
+        "weight": 3,
+        "coins": 100,
+        "chest": "none"
+      },
+      {
+        "name": "150 moedas",
+        "weight": 2,
+        "coins": 150,
+        "chest": "none"
+      },
+      {
+        "name": "300 moedas",
+        "weight": 1,
+        "coins": 300,
+        "chest": "none"
+      },
+      {
+        "name": "500 moedas",
+        "weight": 1,
+        "coins": 500,
+        "chest": "none"
+      },
+      {
+        "name": "Baú normal",
+        "weight": 2,
+        "coins": 0,
+        "chest": "normal"
+      }
+    ],
+    "premium": [
+      {
+        "name": "10 mil",
+        "weight": 5,
+        "coins": 10000,
+        "chest": "none"
+      },
+      {
+        "name": "15 mil",
+        "weight": 2,
+        "coins": 15000,
+        "chest": "none"
+      },
+      {
+        "name": "30 mil",
+        "weight": 2,
+        "coins": 30000,
+        "chest": "none"
+      },
+      {
+        "name": "50 mil",
+        "weight": 1,
+        "coins": 50000,
+        "chest": "none"
+      },
+      {
+        "name": "Baú raro",
+        "weight": 0.5,
+        "coins": 0,
+        "chest": "rare"
+      }
+    ]
+  },
+  "craft": [
+    {
+      "name": "Frasco de água pura",
+      "rarity": "Comum",
+      "coinsCommon": 3,
+      "coinsRare": 3,
+      "coinsLegendary": 3,
+      "xpCommon": 3,
+      "xpRare": 3,
+      "xpLegendary": 3,
+      "mmrCommon": 3,
+      "mmrRare": 3,
+      "mmrLegendary": 3
+    },
+    {
+      "name": "Pedra",
+      "rarity": "Comum",
+      "coinsCommon": 1,
+      "coinsRare": 0,
+      "coinsLegendary": 0,
+      "xpCommon": 1,
+      "xpRare": 0,
+      "xpLegendary": 0,
+      "mmrCommon": 1,
+      "mmrRare": 0,
+      "mmrLegendary": 0
+    },
+    {
+      "name": "Cogumelo incomum",
+      "rarity": "Comum",
+      "coinsCommon": 2,
+      "coinsRare": 1,
+      "coinsLegendary": 0,
+      "xpCommon": 2,
+      "xpRare": 1,
+      "xpLegendary": 0,
+      "mmrCommon": 2,
+      "mmrRare": 1,
+      "mmrLegendary": 0
+    },
+    {
+      "name": "Cristal do aventureiro",
+      "rarity": "Comum",
+      "coinsCommon": 2,
+      "coinsRare": 2,
+      "coinsLegendary": 1,
+      "xpCommon": 2,
+      "xpRare": 2,
+      "xpLegendary": 1,
+      "mmrCommon": 2,
+      "mmrRare": 2,
+      "mmrLegendary": 1
+    },
+    {
+      "name": "Cristal de repetição",
+      "rarity": "Raro",
+      "coinsCommon": 0,
+      "coinsRare": 1,
+      "coinsLegendary": 2,
+      "xpCommon": 0,
+      "xpRare": 1,
+      "xpLegendary": 2,
+      "mmrCommon": 0,
+      "mmrRare": 1,
+      "mmrLegendary": 2
+    },
+    {
+      "name": "Lírio da Lama Negra",
+      "rarity": "Raro",
+      "coinsCommon": 1,
+      "coinsRare": 1,
+      "coinsLegendary": 0,
+      "xpCommon": 0,
+      "xpRare": 0,
+      "xpLegendary": 0,
+      "mmrCommon": 0,
+      "mmrRare": 0,
+      "mmrLegendary": 0
+    },
+    {
+      "name": "Cristal da opulência",
+      "rarity": "Raro",
+      "coinsCommon": 0,
+      "coinsRare": 0,
+      "coinsLegendary": 0,
+      "xpCommon": 1,
+      "xpRare": 1,
+      "xpLegendary": 0,
+      "mmrCommon": 0,
+      "mmrRare": 0,
+      "mmrLegendary": 0
+    },
+    {
+      "name": "Cogumelo Arco-Íris",
+      "rarity": "Raro",
+      "coinsCommon": 0,
+      "coinsRare": 0,
+      "coinsLegendary": 0,
+      "xpCommon": 0,
+      "xpRare": 0,
+      "xpLegendary": 0,
+      "mmrCommon": 1,
+      "mmrRare": 1,
+      "mmrLegendary": 0
+    },
+    {
+      "name": "Essência obscura",
+      "rarity": "Lendário",
+      "coinsCommon": 0,
+      "coinsRare": 1,
+      "coinsLegendary": 2,
+      "xpCommon": 0,
+      "xpRare": 1,
+      "xpLegendary": 2,
+      "mmrCommon": 0,
+      "mmrRare": 1,
+      "mmrLegendary": 2
+    },
+    {
+      "name": "Ovo de Dragão de Fogo",
+      "rarity": "Lendário",
+      "coinsCommon": 0,
+      "coinsRare": 0,
+      "coinsLegendary": 1,
+      "xpCommon": 0,
+      "xpRare": 0,
+      "xpLegendary": 0,
+      "mmrCommon": 0,
+      "mmrRare": 0,
+      "mmrLegendary": 0
+    },
+    {
+      "name": "Ovo de Dragão Ancião",
+      "rarity": "Lendário",
+      "coinsCommon": 0,
+      "coinsRare": 0,
+      "coinsLegendary": 0,
+      "xpCommon": 0,
+      "xpRare": 0,
+      "xpLegendary": 1,
+      "mmrCommon": 0,
+      "mmrRare": 0,
+      "mmrLegendary": 0
+    },
+    {
+      "name": "Ovo de Dragão do Gelo",
+      "rarity": "Lendário",
+      "coinsCommon": 0,
+      "coinsRare": 0,
+      "coinsLegendary": 0,
+      "xpCommon": 0,
+      "xpRare": 0,
+      "xpLegendary": 0,
+      "mmrCommon": 0,
+      "mmrRare": 0,
+      "mmrLegendary": 1
+    }
+  ],
+  "liveDrops": {
+    "chance": 0.2,
+    "rarities": [
+      {
+        "id": "common",
+        "name": "Comum",
+        "weight": 70
+      },
+      {
+        "id": "rare",
+        "name": "Raro",
+        "weight": 22
+      },
+      {
+        "id": "epic",
+        "name": "Épico",
+        "weight": 7
+      },
+      {
+        "id": "legendary",
+        "name": "Lendário",
+        "weight": 1
+      }
+    ],
+    "items": [
+      {
+        "id": "coffee",
+        "name": "Café",
+        "rarity": "common",
+        "kind": "emoji",
+        "symbol": "☕",
+        "weight": 1
+      },
+      {
+        "id": "burger",
+        "name": "Hambúrguer",
+        "rarity": "common",
+        "kind": "emoji",
+        "symbol": "🍔",
+        "weight": 1
+      },
+      {
+        "id": "red-heart",
+        "name": "Coração vermelho3",
+        "rarity": "common",
+        "kind": "emoji",
+        "symbol": "❤️",
+        "weight": 1
+      },
+      {
+        "id": "green-heart",
+        "name": "Coração verde",
+        "rarity": "rare",
+        "kind": "emoji",
+        "symbol": "💚",
+        "weight": 1
+      },
+      {
+        "id": "purple-heart",
+        "name": "Coração roxo",
+        "rarity": "rare",
+        "kind": "emoji",
+        "symbol": "💜",
+        "weight": 1
+      },
+      {
+        "id": "medkit",
+        "name": "Medkit",
+        "rarity": "rare",
+        "kind": "emoji",
+        "symbol": "🩹",
+        "weight": 1
+      },
+      {
+        "id": "energy",
+        "name": "Energia",
+        "rarity": "epic",
+        "kind": "emoji",
+        "symbol": "⚡",
+        "weight": 1
+      },
+      {
+        "id": "water",
+        "name": "Água",
+        "rarity": "epic",
+        "kind": "emoji",
+        "symbol": "💧",
+        "weight": 1
+      },
+      {
+        "id": "diadora-white",
+        "name": "Hi-Playmaker Diadora White",
+        "rarity": "legendary",
+        "kind": "item",
+        "symbol": "👟",
+        "weight": 1
+      },
+      {
+        "id": "diadora-mos",
+        "name": "Hi-Playmaker feat. MOS",
+        "rarity": "legendary",
+        "kind": "item",
+        "symbol": "👟",
+        "weight": 1
+      },
+      {
+        "id": "diadora-common",
+        "name": "Hi-Playmaker Comum",
+        "rarity": "legendary",
+        "kind": "item",
+        "symbol": "👟",
+        "weight": 1
+      },
+      {
+        "id": "diadora-black",
+        "name": "Hi-Playmaker Black",
+        "rarity": "legendary",
+        "kind": "item",
+        "symbol": "👟",
+        "weight": 1
+      },
+      {
+        "id": "granblue",
+        "name": "Granblue Fantasy Versus: Rising",
+        "rarity": "legendary",
+        "kind": "item",
+        "symbol": "🎮",
+        "weight": 1
+      }
+    ]
+  },
+  "playground": {
+    "startingCoins": 50000,
+    "startingNormalChests": 4,
+    "startingRareChests": 2,
+    "startingEpicChests": 1,
+    "commonSpinCost": 100,
+    "premiumSpinCost": 1000
+  }
+}
