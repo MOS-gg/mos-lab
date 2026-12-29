@@ -65,7 +65,7 @@ test('roleta normal dá baú normal, premium dá raro, descontando o custo', () 
 test('roleta sem saldo ou sem prêmios não modifica o perfil', () => {
   const state = fresh(), profile = newProfile(state); profile.coins = 0;
   const original = structuredClone(profile);
-  assert.throws(() => applyProfileAction(profile, state, { type: 'spin', kind: 'common' }), /insuficientes/);
+  assert.throws(() => applyProfileAction(profile, state, { type: 'spin', kind: 'premium' }), /insuficientes/);
   state.playground.commonSpinCost = 0; state.roulette.common.forEach(row => row.weight = 0);
   assert.throws(() => applyProfileAction(profile, state, { type: 'spin', kind: 'common' }), /peso positivo/);
   assert.deepEqual(profile, original);

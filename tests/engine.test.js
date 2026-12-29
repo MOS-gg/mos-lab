@@ -14,11 +14,12 @@ test('configuração original é válida', () => {
   assert.equal(validateShape(defaults), true);
 });
 for (const scenario of ['panel', 'noIdle', 'withIdle']) {
-  test(`${scenario}: dia, semana, mês e temporada reproduzem os valores do Excel`, () => {
+  test(`${scenario}: XP e MMR preservam a referência do Excel; moedas do primeiro dia permanecem iguais`, () => {
     const rows = simulate(defaults, scenario);
     for (const [day, expected] of Object.entries(reference[scenario])) {
-      for (const metric of ['xp', 'coins', 'mmr']) near(rows[Number(day)][metric], expected[metric]);
+      for (const metric of ['xp', 'mmr']) near(rows[Number(day)][metric], expected[metric]);
     }
+    near(rows[1].coins, reference[scenario]['1'].coins);
   });
 }
 test('curvas ideais preservam todos os ganhos e não aplicam faltas', () => {

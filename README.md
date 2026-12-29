@@ -2,6 +2,27 @@
 
 Aplicação local em **JavaScript + Vite**, baseada em `MOS-Temporada-e-Economia (1).xlsx`. Não precisa de banco de dados. Os valores iniciais foram extraídos da planilha, sem modificá-la.
 
+## Ajustes de economia e laboratório de ações
+
+Os bônus de nível agora se aplicam **somente a Seguir e Assistir** (incluindo o extra da poção referente a essas duas ações). Raid, missão, EAD, Idle, Taskboard, quests e drop usam prêmios fixos. Isso corrige as moedas da projeção antiga; os valores de moedas do Excel após a evolução de nível não são mais referência válida. Os testes mantêm a comparação de XP/MMR e verificam a regra corrigida separadamente.
+
+A ordem do painel é: **curvas → níveis e metas → ganhos por período → faltas e calendário**. A tabela de tickets mostra, para cada alternativa normal/VIP, unidades, horas equivalentes, unidades por hora farmada e retorno em porcentagem. Exemplo: 10 h de farm e 12 tickets de 15 min retornam 3 h, equivalentes a 30%. Farm soma Live e Idle nos dias ativos. Follow usa inicialmente 1 minuto por ticket como hipótese editável em Regras; não é uma duração confirmada do produto. As quatro opções de compra são alternativas com todo o saldo, não somáveis.
+
+O catálogo de 13 itens inclui nomes, preços de 250/500/1.000/2.500 moedas por grupo, estoque de referência de 999 e vendedor MOS.gg, editáveis em **Loja de emojis & itens**. O estoque exibido é uma referência da loja, não é consumido por drops. Cards de itens e materiais estão compactados.
+
+No Perfil de teste:
+
+- Selecione **Automático pelo XP** ou um nível fixo para testar os bônus; o saldo de XP não é alterado pela escolha.
+- Botões **Follow, Live, Missão diária, Drop 1–7 e Idle** pagam recompensas e atualizam contadores e ganhos monitorados no topo. Follow tem limite de 10 e missão diária de 1 por ciclo de ações. Resetar ações libera esses limites; não há bloqueio por data real.
+- O **saldo de tempo** começa em 24 h e pode ser redefinido para até 24 h. Live desconta o intervalo do resgate; Idle desconta a duração da sessão. Follow, missão e drop não consomem tempo. Idle tem teto acumulado de 8 h e aceita sessões fracionadas. Uma ação sem tempo suficiente é rejeitada sem pagar a recompensa.
+- O Idle usa faixas **acumuladas por ciclo**: 4 h a 100%, 2 h a 50% e 2 h a 25% inicialmente. Abrir outra sessão não reinicia a faixa. Não recebe bônus de nível e não gera resgates de live, emoji ou baú. **Renovar tempo** reinicia orçamento e faixas, preservando o inventário e os saldos.
+- **Resetar ações / MMR** zera contadores, ganhos monitorados e MMR; preserva XP, moedas, inventário e tempo. **Resetar inventário** zera itens/materiais e repõe os baús iniciais, preservando os demais dados. **Resetar perfil completo** volta tudo ao início.
+- Dados anteriores são migrados sem apagar saldos; os novos contadores começam zerados na atualização. O contador histórico de resgates de live continua separado, para manter a cadência dos baús.
+
+Combinar baús é uma receita garantida: N normais produzem 1 raro e M raros produzem 1 épico; portanto N×M normais equivalem a 1 épico. Os números não são chance de sucesso. As porcentagens das tabelas de baús são as chances dos materiais ao abrir.
+
+Drop de emoji usa três etapas: **chance por resgate × peso da raridade / soma dos pesos × peso do item / soma dos pesos do grupo**. Com chance de 20%, comuns com peso 70 de um total de 100 e três comuns com pesos iguais, cada comum tem 20%×70%×1/3 = 4,67% por resgate. Preço não interfere nesse sorteio.
+
 ## GitHub Pages: brincar direto no navegador
 
 A aplicação também tem uma versão **100% estática**, com roletas, resgates, drops, inventário, baús, regras e gráficos funcionando sem servidor Node.js ou API. Os sorteios e cálculos acontecem no navegador.
@@ -151,3 +172,7 @@ O importador atualiza os padrões e as referências de teste, preservando `state
 - `vite.config.js`: servidor local da API durante o desenvolvimento.
 - `server.mjs`: servidor da versão compilada.
 - `scripts/import_excel.py`: importação inicial usando somente a biblioteca padrão do Python.
+
+Os rótulos das roletas no Simulador, em Regras e no Perfil usam os valores atuais de moedas e baú.
+
+Roletas: comum grátis (0 moedas), sem limite no laboratório para testar probabilidades; premium começa em 2.000 moedas. Regras permite editar os dois custos, adicionar/remover opções (1–100 por roleta), editar rótulos e configurar peso, moedas e baú. Rótulos personalizados aparecem junto do prêmio real. Backups aceitam essas listas variáveis.

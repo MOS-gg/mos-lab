@@ -7,6 +7,7 @@ export function migrateState(input) {
     if (old.every(n => n === old[0])) state.absence.perMonth = [null, null, null, null];
   }
   state.panel.coinTestBase ??= 1000;
+  state.tickets.followMinutes ??= 1;
   const ordinaryChest = state.roulette.common.find(row => row.name === 'Baú raro');
   if (ordinaryChest) ordinaryChest.name = 'Baú normal';
   state.roulette.common.forEach(row => { row.chest ??= row.name === 'Baú normal' ? 'normal' : 'none'; });
@@ -36,7 +37,27 @@ export function migrateState(input) {
       { id: 'granblue', name: 'Granblue Fantasy Versus: Rising', rarity: 'legendary', kind: 'item', symbol: '🎮', weight: 1 },
     ],
   };
-  state.playground ??= { startingCoins: 50000, startingNormalChests: 4, startingRareChests: 2, startingEpicChests: 1, commonSpinCost: 100, premiumSpinCost: 1000 };
+  const legacyRoulette = [...state.roulette.common, ...state.roulette.premium].every(row => !Object.hasOwn(row, 'label'));
+  state.playground ??= { startingCoins: 50000, startingNormalChests: 4, startingRareChests: 2, startingEpicChests: 1, commonSpinCost: 0, premiumSpinCost: 2000 };
+  if (legacyRoulette) { state.playground.commonSpinCost = 0; state.playground.premiumSpinCost = 2000; }
+  for (const kind of ['common', 'premium']) state.roulette[kind].forEach(row => { row.label ??= ''; });
+  const catalogue = {
+    coffee: ['Café', 250], burger: ['Hambúrguer', 250], 'red-heart': ['Coração Vermelho', 250],
+    'green-heart': ['Coração Verde', 500], 'purple-heart': ['Coração Roxo', 500], medkit: ['Cura', 500],
+    energy: ['Energia', 1000], water: ['Água', 1000],
+    'diadora-white': ['Hi-Playmaker Diadora white', 2500], 'diadora-mos': ['Hi-Playmaker Diadora feat. MOS', 2500],
+    'diadora-common': ['Hi-Playmaker Diadora', 2500], 'diadora-black': ['Hi-Playmaker Diadora black&white', 2500],
+    granblue: ['Granblue Fantasy Versus: Rising', 2500],
+  };
+  for (const item of state.liveDrops.items) {
+    const entry = catalogue[item.id];
+    if (!Object.hasOwn(item, 'price')) {
+      item.price = entry?.[1] ?? 250;
+      if (entry) item.name = entry[0];
+    }
+    item.stock ??= 999;
+    item.seller ??= 'MOS.gg';
+  }
   return state;
 }
 
@@ -45,6 +66,7 @@ export function sameShape(value, template, path = '') {
   if (typeof template !== 'object') return typeof value === typeof template;
   if (!value || typeof value !== 'object' || Array.isArray(value) !== Array.isArray(template)) return false;
   if (Array.isArray(template)) {
+    if (/\.roulette\.(common|premium)$/.test(path)) return value.length >= 1 && value.length <= 100 && value.every((row, i) => sameShape(row, template[0], `${path}.${i}`));
     if (path.endsWith('manualDays')) return value.every(n => typeof n === 'number');
     return value.length === template.length && template.every((item, i) => sameShape(value[i], item, `${path}.${i}`));
   }

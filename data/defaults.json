@@ -653,7 +653,8 @@
   "tickets": {
     "followPrice": 10,
     "livePrice": 100,
-    "vipDiscount": 0.3
+    "vipDiscount": 0.3,
+    "followMinutes": 1
   },
   "chests": {
     "claimsPerAttempt": 4,
@@ -687,37 +688,43 @@
         "name": "Mamou",
         "weight": 3,
         "coins": 0,
-        "chest": "none"
+        "chest": "none",
+        "label": ""
       },
       {
         "name": "100 moedas",
         "weight": 3,
         "coins": 100,
-        "chest": "none"
+        "chest": "none",
+        "label": ""
       },
       {
         "name": "150 moedas",
         "weight": 2,
         "coins": 150,
-        "chest": "none"
+        "chest": "none",
+        "label": ""
       },
       {
         "name": "300 moedas",
         "weight": 1,
         "coins": 300,
-        "chest": "none"
+        "chest": "none",
+        "label": ""
       },
       {
         "name": "500 moedas",
         "weight": 1,
         "coins": 500,
-        "chest": "none"
+        "chest": "none",
+        "label": ""
       },
       {
         "name": "Baú normal",
         "weight": 0.2,
         "coins": 0,
-        "chest": "normal"
+        "chest": "normal",
+        "label": ""
       }
     ],
     "premium": [
@@ -725,31 +732,36 @@
         "name": "10 mil",
         "weight": 5,
         "coins": 10000,
-        "chest": "none"
+        "chest": "none",
+        "label": ""
       },
       {
         "name": "15 mil",
         "weight": 2,
         "coins": 15000,
-        "chest": "none"
+        "chest": "none",
+        "label": ""
       },
       {
         "name": "30 mil",
         "weight": 2,
         "coins": 30000,
-        "chest": "none"
+        "chest": "none",
+        "label": ""
       },
       {
         "name": "50 mil",
         "weight": 1,
         "coins": 50000,
-        "chest": "none"
+        "chest": "none",
+        "label": ""
       },
       {
         "name": "Baú raro",
         "weight": 0.5,
         "coins": 0,
-        "chest": "rare"
+        "chest": "rare",
+        "label": ""
       }
     ]
   },
@@ -942,7 +954,10 @@
         "rarity": "common",
         "kind": "emoji",
         "symbol": "☕",
-        "weight": 1
+        "weight": 1,
+        "price": 250,
+        "stock": 999,
+        "seller": "MOS.gg"
       },
       {
         "id": "burger",
@@ -950,39 +965,54 @@
         "rarity": "common",
         "kind": "emoji",
         "symbol": "🍔",
-        "weight": 1
+        "weight": 1,
+        "price": 250,
+        "stock": 999,
+        "seller": "MOS.gg"
       },
       {
         "id": "red-heart",
-        "name": "Coração vermelho3",
+        "name": "Coração Vermelho",
         "rarity": "common",
         "kind": "emoji",
         "symbol": "❤️",
-        "weight": 1
+        "weight": 1,
+        "price": 250,
+        "stock": 999,
+        "seller": "MOS.gg"
       },
       {
         "id": "green-heart",
-        "name": "Coração verde",
+        "name": "Coração Verde",
         "rarity": "rare",
         "kind": "emoji",
         "symbol": "💚",
-        "weight": 1
+        "weight": 1,
+        "price": 500,
+        "stock": 999,
+        "seller": "MOS.gg"
       },
       {
         "id": "purple-heart",
-        "name": "Coração roxo",
+        "name": "Coração Roxo",
         "rarity": "rare",
         "kind": "emoji",
         "symbol": "💜",
-        "weight": 1
+        "weight": 1,
+        "price": 500,
+        "stock": 999,
+        "seller": "MOS.gg"
       },
       {
         "id": "medkit",
-        "name": "Medkit",
+        "name": "Cura",
         "rarity": "rare",
         "kind": "emoji",
         "symbol": "🩹",
-        "weight": 1
+        "weight": 1,
+        "price": 500,
+        "stock": 999,
+        "seller": "MOS.gg"
       },
       {
         "id": "energy",
@@ -990,7 +1020,10 @@
         "rarity": "epic",
         "kind": "emoji",
         "symbol": "⚡",
-        "weight": 1
+        "weight": 1,
+        "price": 1000,
+        "stock": 999,
+        "seller": "MOS.gg"
       },
       {
         "id": "water",
@@ -998,39 +1031,54 @@
         "rarity": "epic",
         "kind": "emoji",
         "symbol": "💧",
-        "weight": 1
+        "weight": 1,
+        "price": 1000,
+        "stock": 999,
+        "seller": "MOS.gg"
       },
       {
         "id": "diadora-white",
-        "name": "Hi-Playmaker Diadora White",
+        "name": "Hi-Playmaker Diadora white",
         "rarity": "legendary",
         "kind": "item",
         "symbol": "👟",
-        "weight": 1
+        "weight": 1,
+        "price": 2500,
+        "stock": 999,
+        "seller": "MOS.gg"
       },
       {
         "id": "diadora-mos",
-        "name": "Hi-Playmaker feat. MOS",
+        "name": "Hi-Playmaker Diadora feat. MOS",
         "rarity": "legendary",
         "kind": "item",
         "symbol": "👟",
-        "weight": 1
+        "weight": 1,
+        "price": 2500,
+        "stock": 999,
+        "seller": "MOS.gg"
       },
       {
         "id": "diadora-common",
-        "name": "Hi-Playmaker Comum",
+        "name": "Hi-Playmaker Diadora",
         "rarity": "legendary",
         "kind": "item",
         "symbol": "👟",
-        "weight": 1
+        "weight": 1,
+        "price": 2500,
+        "stock": 999,
+        "seller": "MOS.gg"
       },
       {
         "id": "diadora-black",
-        "name": "Hi-Playmaker Black",
+        "name": "Hi-Playmaker Diadora black&white",
         "rarity": "legendary",
         "kind": "item",
         "symbol": "👟",
-        "weight": 1
+        "weight": 1,
+        "price": 2500,
+        "stock": 999,
+        "seller": "MOS.gg"
       },
       {
         "id": "granblue",
@@ -1038,7 +1086,10 @@
         "rarity": "legendary",
         "kind": "item",
         "symbol": "🎮",
-        "weight": 1
+        "weight": 1,
+        "price": 2500,
+        "stock": 999,
+        "seller": "MOS.gg"
       }
     ]
   },
@@ -1047,7 +1098,7 @@
     "startingNormalChests": 4,
     "startingRareChests": 2,
     "startingEpicChests": 1,
-    "commonSpinCost": 100,
-    "premiumSpinCost": 1000
+    "commonSpinCost": 0,
+    "premiumSpinCost": 2000
   }
 }

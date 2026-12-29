@@ -1,20 +1,20 @@
 {
   "version": 1,
   "name": "MOS Tester",
-  "xp": 160,
-  "coins": 50150,
-  "mmr": 120,
-  "liveClaims": 8,
+  "xp": 0,
+  "coins": 50550,
+  "mmr": 0,
+  "liveClaims": 0,
   "chests": {
-    "normal": 2,
-    "rare": 0,
+    "normal": 7,
+    "rare": 3,
     "epic": 1
   },
   "items": {
-    "coffee": 1,
-    "burger": 1,
-    "red-heart": 1,
-    "green-heart": 1,
+    "coffee": 0,
+    "burger": 0,
+    "red-heart": 0,
+    "green-heart": 0,
     "purple-heart": 0,
     "medkit": 0,
     "energy": 0,
@@ -26,14 +26,14 @@
     "granblue": 0
   },
   "materials": {
-    "Frasco de água pura": 1,
-    "Pedra": 1,
-    "Cogumelo incomum": 1,
+    "Frasco de água pura": 0,
+    "Pedra": 0,
+    "Cogumelo incomum": 0,
     "Cristal do aventureiro": 0,
-    "Cristal de repetição": 1,
+    "Cristal de repetição": 0,
     "Lírio da Lama Negra": 0,
     "Cristal da opulência": 0,
-    "Cogumelo Arco-Íris": 1,
+    "Cogumelo Arco-Íris": 0,
     "Essência obscura": 0,
     "Ovo de Dragão de Fogo": 0,
     "Ovo de Dragão Ancião": 0,
@@ -41,484 +41,193 @@
   },
   "history": [
     {
-      "title": "Live resgatada",
-      "message": "+20 XP · +100 moedas · +15 MMR · 1 baú normal",
+      "title": "Roleta premium",
+      "message": "1.000 moedas · −2.000 moedas do giro · +1.000 moedas",
       "rarity": "common",
-      "xp": 20,
-      "coins": 100,
-      "mmr": 15,
-      "drops": [
-        "1 baú normal"
-      ],
-      "id": 45,
-      "at": "2026-12-28T18:19:40.510Z"
-    },
-    {
-      "title": "Live resgatada",
-      "message": "+20 XP · +100 moedas · +15 MMR · Sem drop extra neste resgate",
-      "rarity": "common",
-      "xp": 20,
-      "coins": 100,
-      "mmr": 15,
-      "drops": [],
-      "id": 44,
-      "at": "2026-12-28T18:19:40.055Z"
-    },
-    {
-      "title": "Live resgatada",
-      "message": "+20 XP · +100 moedas · +15 MMR · Hambúrguer",
-      "rarity": "common",
-      "xp": 20,
-      "coins": 100,
-      "mmr": 15,
-      "drops": [
-        "Hambúrguer"
-      ],
-      "id": 43,
-      "at": "2026-12-28T18:19:39.673Z"
-    },
-    {
-      "title": "Live resgatada",
-      "message": "+20 XP · +100 moedas · +15 MMR · Sem drop extra neste resgate",
-      "rarity": "common",
-      "xp": 20,
-      "coins": 100,
-      "mmr": 15,
-      "drops": [],
-      "id": 42,
-      "at": "2026-12-28T18:19:39.205Z"
-    },
-    {
-      "title": "Live resgatada",
-      "message": "+20 XP · +100 moedas · +15 MMR · 1 baú normal + Coração verde",
-      "rarity": "rare",
-      "xp": 20,
-      "coins": 100,
-      "mmr": 15,
-      "drops": [
-        "1 baú normal",
-        "Coração verde"
-      ],
-      "id": 41,
-      "at": "2026-12-28T18:19:36.226Z"
-    },
-    {
-      "title": "Live resgatada",
-      "message": "+20 XP · +100 moedas · +15 MMR · Coração vermelho3",
-      "rarity": "common",
-      "xp": 20,
-      "coins": 100,
-      "mmr": 15,
-      "drops": [
-        "Coração vermelho3"
-      ],
-      "id": 40,
-      "at": "2026-12-28T18:19:29.762Z"
-    },
-    {
-      "title": "Live resgatada",
-      "message": "+20 XP · +100 moedas · +15 MMR · Sem drop extra neste resgate",
-      "rarity": "common",
-      "xp": 20,
-      "coins": 100,
-      "mmr": 15,
-      "drops": [],
-      "id": 39,
-      "at": "2026-12-28T18:19:25.331Z"
-    },
-    {
-      "title": "Live resgatada",
-      "message": "+20 XP · +100 moedas · +15 MMR · Café",
-      "rarity": "common",
-      "xp": 20,
-      "coins": 100,
-      "mmr": 15,
-      "drops": [
-        "Café"
-      ],
-      "id": 38,
-      "at": "2026-12-28T18:19:16.758Z"
-    },
-    {
-      "title": "Baú épico aberto",
-      "message": "+1 Cristal de repetição · material raro",
-      "rarity": "rare",
-      "material": "Cristal de repetição",
-      "id": 37,
-      "at": "2026-12-28T18:19:09.134Z"
-    },
-    {
-      "title": "Baús combinados",
-      "message": "2 baús raros consumidos · +1 baú épico",
-      "rarity": "epic",
-      "id": 36,
-      "at": "2026-12-28T18:19:04.312Z"
-    },
-    {
-      "title": "Baús combinados",
-      "message": "2 baús normais consumidos · +1 baú raro",
-      "rarity": "rare",
-      "id": 35,
-      "at": "2026-12-28T18:19:03.306Z"
-    },
-    {
-      "title": "Roleta normal",
-      "message": "Baú normal · −100 moedas do giro · Baú adicionado ao inventário",
-      "rarity": "common",
-      "outcome": "Baú normal",
-      "chest": "normal",
-      "cost": 100,
-      "coins": 0,
-      "id": 34,
-      "at": "2026-12-28T18:18:59.300Z"
-    },
-    {
-      "title": "Roleta normal",
-      "message": "Mamou · −100 moedas do giro",
-      "rarity": "common",
-      "outcome": "Mamou",
+      "outcome": "1.000 moedas",
+      "outcomeIndex": 1,
       "chest": "none",
-      "cost": 100,
-      "coins": 0,
-      "id": 33,
-      "at": "2026-12-28T18:18:57.805Z"
-    },
-    {
-      "title": "Roleta normal",
-      "message": "150 moedas · −100 moedas do giro · +150 moedas",
-      "rarity": "common",
-      "outcome": "150 moedas",
-      "chest": "none",
-      "cost": 100,
-      "coins": 150,
-      "id": 32,
-      "at": "2026-12-28T18:18:56.223Z"
-    },
-    {
-      "title": "Roleta normal",
-      "message": "150 moedas · −100 moedas do giro · +150 moedas",
-      "rarity": "common",
-      "outcome": "150 moedas",
-      "chest": "none",
-      "cost": 100,
-      "coins": 150,
-      "id": 31,
-      "at": "2026-12-28T18:18:54.565Z"
-    },
-    {
-      "title": "Roleta normal",
-      "message": "Mamou · −100 moedas do giro",
-      "rarity": "common",
-      "outcome": "Mamou",
-      "chest": "none",
-      "cost": 100,
-      "coins": 0,
-      "id": 30,
-      "at": "2026-12-28T18:18:53.043Z"
-    },
-    {
-      "title": "Roleta normal",
-      "message": "100 moedas · −100 moedas do giro · +100 moedas",
-      "rarity": "common",
-      "outcome": "100 moedas",
-      "chest": "none",
-      "cost": 100,
-      "coins": 100,
-      "id": 29,
-      "at": "2026-12-28T18:18:51.453Z"
-    },
-    {
-      "title": "Roleta normal",
-      "message": "100 moedas · −100 moedas do giro · +100 moedas",
-      "rarity": "common",
-      "outcome": "100 moedas",
-      "chest": "none",
-      "cost": 100,
-      "coins": 100,
-      "id": 28,
-      "at": "2026-12-28T18:18:49.880Z"
-    },
-    {
-      "title": "Roleta normal",
-      "message": "150 moedas · −100 moedas do giro · +150 moedas",
-      "rarity": "common",
-      "outcome": "150 moedas",
-      "chest": "none",
-      "cost": 100,
-      "coins": 150,
-      "id": 27,
-      "at": "2026-12-28T18:18:48.435Z"
-    },
-    {
-      "title": "Roleta normal",
-      "message": "Mamou · −100 moedas do giro",
-      "rarity": "common",
-      "outcome": "Mamou",
-      "chest": "none",
-      "cost": 100,
-      "coins": 0,
-      "id": 26,
-      "at": "2026-12-28T18:18:46.674Z"
-    },
-    {
-      "title": "Roleta normal",
-      "message": "Mamou · −100 moedas do giro",
-      "rarity": "common",
-      "outcome": "Mamou",
-      "chest": "none",
-      "cost": 100,
-      "coins": 0,
-      "id": 25,
-      "at": "2026-12-28T18:18:45.402Z"
-    },
-    {
-      "title": "Roleta normal",
-      "message": "100 moedas · −100 moedas do giro · +100 moedas",
-      "rarity": "common",
-      "outcome": "100 moedas",
-      "chest": "none",
-      "cost": 100,
-      "coins": 100,
-      "id": 24,
-      "at": "2026-12-28T18:18:44.045Z"
-    },
-    {
-      "title": "Roleta normal",
-      "message": "100 moedas · −100 moedas do giro · +100 moedas",
-      "rarity": "common",
-      "outcome": "100 moedas",
-      "chest": "none",
-      "cost": 100,
-      "coins": 100,
-      "id": 23,
-      "at": "2026-12-28T18:18:42.706Z"
-    },
-    {
-      "title": "Roleta normal",
-      "message": "Mamou · −100 moedas do giro",
-      "rarity": "common",
-      "outcome": "Mamou",
-      "chest": "none",
-      "cost": 100,
-      "coins": 0,
-      "id": 22,
-      "at": "2026-12-28T18:18:41.369Z"
-    },
-    {
-      "title": "Roleta normal",
-      "message": "150 moedas · −100 moedas do giro · +150 moedas",
-      "rarity": "common",
-      "outcome": "150 moedas",
-      "chest": "none",
-      "cost": 100,
-      "coins": 150,
-      "id": 21,
-      "at": "2026-12-28T18:18:39.904Z"
-    },
-    {
-      "title": "Roleta normal",
-      "message": "Mamou · −100 moedas do giro",
-      "rarity": "common",
-      "outcome": "Mamou",
-      "chest": "none",
-      "cost": 100,
-      "coins": 0,
-      "id": 20,
-      "at": "2026-12-28T18:18:38.594Z"
-    },
-    {
-      "title": "Roleta normal",
-      "message": "150 moedas · −100 moedas do giro · +150 moedas",
-      "rarity": "common",
-      "outcome": "150 moedas",
-      "chest": "none",
-      "cost": 100,
-      "coins": 150,
-      "id": 19,
-      "at": "2026-12-28T18:18:37.308Z"
-    },
-    {
-      "title": "Roleta normal",
-      "message": "Mamou · −100 moedas do giro",
-      "rarity": "common",
-      "outcome": "Mamou",
-      "chest": "none",
-      "cost": 100,
-      "coins": 0,
-      "id": 18,
-      "at": "2026-12-28T18:18:35.831Z"
-    },
-    {
-      "title": "Roleta normal",
-      "message": "100 moedas · −100 moedas do giro · +100 moedas",
-      "rarity": "common",
-      "outcome": "100 moedas",
-      "chest": "none",
-      "cost": 100,
-      "coins": 100,
-      "id": 17,
-      "at": "2026-12-28T18:18:34.214Z"
-    },
-    {
-      "title": "Baú raro aberto",
-      "message": "+1 Cogumelo Arco-Íris · material raro",
-      "rarity": "rare",
-      "material": "Cogumelo Arco-Íris",
-      "id": 16,
-      "at": "2026-12-28T18:18:27.233Z"
-    },
-    {
-      "title": "Baú raro aberto",
-      "message": "+1 Frasco de água pura · material comum",
-      "rarity": "common",
-      "material": "Frasco de água pura",
-      "id": 15,
-      "at": "2026-12-28T18:18:21.422Z"
-    },
-    {
-      "title": "Baús combinados",
-      "message": "2 baús normais consumidos · +1 baú raro",
-      "rarity": "rare",
+      "cost": 2000,
+      "coins": 1000,
       "id": 14,
-      "at": "2026-12-28T18:18:18.998Z"
+      "at": "2026-12-29T15:16:30.087Z"
     },
     {
-      "title": "Baú normal aberto",
-      "message": "+1 Cogumelo incomum · material comum",
-      "rarity": "common",
-      "material": "Cogumelo incomum",
+      "title": "Roleta premium",
+      "message": "Baú raro · −2.000 moedas do giro · Baú adicionado ao inventário",
+      "rarity": "rare",
+      "outcome": "Baú raro",
+      "outcomeIndex": 4,
+      "chest": "rare",
+      "cost": 2000,
+      "coins": 0,
       "id": 13,
-      "at": "2026-12-28T18:18:14.946Z"
-    },
-    {
-      "title": "Baú normal aberto",
-      "message": "+1 Pedra · material comum",
-      "rarity": "common",
-      "material": "Pedra",
-      "id": 12,
-      "at": "2026-12-28T18:18:06.887Z"
+      "at": "2026-12-29T15:16:11.219Z"
     },
     {
       "title": "Roleta normal",
-      "message": "Baú normal · −100 moedas do giro · Baú adicionado ao inventário",
+      "message": "Mamou! · Sem prêmio · −0 moedas do giro",
+      "rarity": "common",
+      "outcome": "Mamou! · Sem prêmio",
+      "outcomeIndex": 0,
+      "chest": "none",
+      "cost": 0,
+      "coins": 0,
+      "id": 12,
+      "at": "2026-12-29T15:16:04.845Z"
+    },
+    {
+      "title": "Roleta normal",
+      "message": "Baú normal · −0 moedas do giro · Baú adicionado ao inventário",
       "rarity": "common",
       "outcome": "Baú normal",
+      "outcomeIndex": 5,
       "chest": "normal",
-      "cost": 100,
+      "cost": 0,
       "coins": 0,
       "id": 11,
-      "at": "2026-12-28T18:18:02.253Z"
+      "at": "2026-12-29T15:16:03.183Z"
     },
     {
       "title": "Roleta normal",
-      "message": "300 moedas · −100 moedas do giro · +300 moedas",
-      "rarity": "common",
-      "outcome": "300 moedas",
-      "chest": "none",
-      "cost": 100,
-      "coins": 300,
-      "id": 10,
-      "at": "2026-12-28T18:18:00.426Z"
-    },
-    {
-      "title": "Roleta normal",
-      "message": "Mamou · −100 moedas do giro",
-      "rarity": "common",
-      "outcome": "Mamou",
-      "chest": "none",
-      "cost": 100,
-      "coins": 0,
-      "id": 9,
-      "at": "2026-12-28T18:17:58.927Z"
-    },
-    {
-      "title": "Roleta normal",
-      "message": "100 moedas · −100 moedas do giro · +100 moedas",
+      "message": "100 moedas · −0 moedas do giro · +100 moedas",
       "rarity": "common",
       "outcome": "100 moedas",
+      "outcomeIndex": 1,
       "chest": "none",
-      "cost": 100,
+      "cost": 0,
       "coins": 100,
+      "id": 10,
+      "at": "2026-12-29T15:16:01.613Z"
+    },
+    {
+      "title": "Roleta normal",
+      "message": "100 moedas · −0 moedas do giro · +100 moedas",
+      "rarity": "common",
+      "outcome": "100 moedas",
+      "outcomeIndex": 1,
+      "chest": "none",
+      "cost": 0,
+      "coins": 100,
+      "id": 9,
+      "at": "2026-12-29T15:16:00.104Z"
+    },
+    {
+      "title": "Roleta normal",
+      "message": "Baú normal · −0 moedas do giro · Baú adicionado ao inventário",
+      "rarity": "common",
+      "outcome": "Baú normal",
+      "outcomeIndex": 5,
+      "chest": "normal",
+      "cost": 0,
+      "coins": 0,
       "id": 8,
-      "at": "2026-12-28T18:17:52.451Z"
+      "at": "2026-12-29T15:15:58.424Z"
     },
     {
       "title": "Roleta normal",
-      "message": "150 moedas · −100 moedas do giro · +150 moedas",
+      "message": "100 moedas · −0 moedas do giro · +100 moedas",
       "rarity": "common",
-      "outcome": "150 moedas",
+      "outcome": "100 moedas",
+      "outcomeIndex": 1,
       "chest": "none",
-      "cost": 100,
-      "coins": 150,
+      "cost": 0,
+      "coins": 100,
       "id": 7,
-      "at": "2026-12-28T18:17:50.833Z"
+      "at": "2026-12-29T15:15:56.893Z"
     },
     {
       "title": "Roleta normal",
-      "message": "Mamou · −100 moedas do giro",
+      "message": "100 moedas · −0 moedas do giro · +100 moedas",
       "rarity": "common",
-      "outcome": "Mamou",
+      "outcome": "100 moedas",
+      "outcomeIndex": 1,
       "chest": "none",
-      "cost": 100,
-      "coins": 0,
+      "cost": 0,
+      "coins": 100,
       "id": 6,
-      "at": "2026-12-28T18:17:49.048Z"
+      "at": "2026-12-29T15:15:54.106Z"
     },
     {
       "title": "Roleta normal",
-      "message": "Mamou · −100 moedas do giro",
+      "message": "100 moedas · −0 moedas do giro · +100 moedas",
       "rarity": "common",
-      "outcome": "Mamou",
+      "outcome": "100 moedas",
+      "outcomeIndex": 1,
       "chest": "none",
-      "cost": 100,
-      "coins": 0,
+      "cost": 0,
+      "coins": 100,
       "id": 5,
-      "at": "2026-12-28T18:17:47.069Z"
+      "at": "2026-12-29T15:15:51.380Z"
     },
     {
-      "title": "Roleta normal",
-      "message": "Mamou · −100 moedas do giro",
+      "title": "Roleta premium",
+      "message": "5.000 moedas · −2.000 moedas do giro · +5.000 moedas",
       "rarity": "common",
-      "outcome": "Mamou",
+      "outcome": "5.000 moedas",
+      "outcomeIndex": 5,
       "chest": "none",
-      "cost": 100,
-      "coins": 0,
+      "cost": 2000,
+      "coins": 5000,
       "id": 4,
-      "at": "2026-12-28T18:17:01.030Z"
+      "at": "2026-12-29T15:14:36.265Z"
     },
     {
       "title": "Roleta normal",
-      "message": "Mamou · −100 moedas do giro",
-      "rarity": "common",
-      "outcome": "Mamou",
-      "chest": "none",
-      "cost": 100,
-      "coins": 0,
-      "id": 3,
-      "at": "2026-12-28T18:16:55.174Z"
-    },
-    {
-      "title": "Roleta normal",
-      "message": "300 moedas · −100 moedas do giro · +300 moedas",
-      "rarity": "common",
-      "outcome": "300 moedas",
-      "chest": "none",
-      "cost": 100,
-      "coins": 300,
-      "id": 2,
-      "at": "2026-12-28T18:16:42.732Z"
-    },
-    {
-      "title": "Roleta normal",
-      "message": "150 moedas · −100 moedas do giro · +150 moedas",
+      "message": "150 moedas · −0 moedas do giro · +150 moedas",
       "rarity": "common",
       "outcome": "150 moedas",
+      "outcomeIndex": 2,
+      "chest": "none",
+      "cost": 0,
+      "coins": 150,
+      "id": 3,
+      "at": "2026-12-29T15:14:31.965Z"
+    },
+    {
+      "title": "Roleta normal",
+      "message": "Baú normal · −0 moedas do giro · Baú adicionado ao inventário",
+      "rarity": "common",
+      "outcome": "Baú normal",
+      "outcomeIndex": 5,
+      "chest": "normal",
+      "cost": 0,
+      "coins": 0,
+      "id": 2,
+      "at": "2026-12-29T15:14:24.823Z"
+    },
+    {
+      "title": "Roleta normal",
+      "message": "Sem prêmio · −100 moedas do giro",
+      "rarity": "common",
+      "outcome": "Sem prêmio",
+      "outcomeIndex": 0,
       "chest": "none",
       "cost": 100,
-      "coins": 150,
+      "coins": 0,
       "id": 1,
-      "at": "2026-12-28T18:16:32.266Z"
+      "at": "2026-12-29T14:57:21.806Z"
     }
   ],
-  "nextEventId": 46
+  "nextEventId": 15,
+  "selectedLevel": null,
+  "actions": {
+    "follow": 0,
+    "watch": 0,
+    "daily": 0,
+    "drop": 0,
+    "idle": 0
+  },
+  "generated": {
+    "xp": 0,
+    "coins": 0,
+    "mmr": 0
+  },
+  "lastReward": null,
+  "time": {
+    "budgetMinutes": 1440,
+    "remainingMinutes": 1440,
+    "spentMinutes": 0,
+    "idleMinutes": 0
+  }
 }

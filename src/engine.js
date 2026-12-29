@@ -50,7 +50,7 @@ export function quantities(state, scenario) {
 }
 export function rewardBreakdown(state, scenario) {
   const counts = quantities(state, scenario);
-  const rows = state.actions.map(action => ({ name: action.name, quantity: counts[action.id], ...Object.fromEntries(['xp', 'coins', 'mmr'].map(metric => [metric, action[metric] * counts[action.id]])) }));
+  const rows = state.actions.map(action => ({ id: action.id, name: action.name, quantity: counts[action.id], ...Object.fromEntries(['xp', 'coins', 'mmr'].map(metric => [metric, action[metric] * counts[action.id]])) }));
   const hours = scenario === 'panel' ? state.panel.idleHours : scenario === 'withIdle' ? state.idle.hours : 0;
   const equivalent = equivalentHours(state, hours);
   rows.push({ name: 'Idle Farm', quantity: hours, ...Object.fromEntries(['xp', 'coins', 'mmr'].map(metric => [metric, state.idle[metric] * equivalent])) });
@@ -60,7 +60,7 @@ export function rewardBreakdown(state, scenario) {
     const watchUses = Math.min(counts.watch, Math.max(0, potion.uses - followUses));
     const follow = state.actions.find(action => action.id === 'follow');
     const watch = state.actions.find(action => action.id === 'watch');
-    rows.push({ name: 'Poção · ' + potion.name, quantity: followUses + watchUses, ...Object.fromEntries(['xp', 'coins', 'mmr'].map(metric => [metric, (follow[metric] * followUses + watch[metric] * watchUses) * potion[metric]])) });
+    rows.push({ id: 'potion', name: 'Poção · ' + potion.name, quantity: followUses + watchUses, ...Object.fromEntries(['xp', 'coins', 'mmr'].map(metric => [metric, (follow[metric] * followUses + watch[metric] * watchUses) * potion[metric]])) });
   }
   return rows;
 }
@@ -69,6 +69,21 @@ export function baseReward(state, scenario) {
     for (const metric of ['xp', 'coins', 'mmr']) sum[metric] += row[metric];
     return sum;
   }, emptyReward());
+}
+export function levelReward(row, level) {
+  const eligible = ['follow', 'watch', 'potion'].includes(row.id);
+  return { xp: row.xp * (eligible ? level.xpMultiplier : 1), coins: row.coins * (eligible ? level.coinMultiplier : 1), mmr: row.mmr };
+}
+export function dailyReward(state, scenario, level) {
+  return rewardBreakdown(state, scenario).reduce((total, row) => {
+    const reward = levelReward(row, level);
+    for (const key of ['xp', 'coins', 'mmr']) total[key] += reward[key];
+    return total;
+  }, emptyReward());
+}
+export function ticketReturn(coins, price, minutes, farmHours) {
+  const quantity = Math.floor(coins / price), hours = quantity * minutes / 60;
+  return { quantity, hours, ratio: farmHours > 0 ? hours / farmHours : null, unitsPerHour: farmHours > 0 ? quantity / farmHours : null };
 }
 export function taskExpectation(state, counts, profile = 'normal') {
   const activity = {
@@ -107,7 +122,7 @@ export function questThresholds(state) {
 }
 export function simulate(state, scenario, withAbsences = true, options = {}) {
   const counts = quantities(state, scenario);
-  const base = baseReward(state, scenario);
+  const breakdown = rewardBreakdown(state, scenario);
   const drop = scenario === 'panel' && state.panel.dropEnabled ? state.drops.find(d => d.day === state.panel.dropDay) : emptyReward();
   const initial = scenario === 'panel' && state.panel.startMode === 'reference' ? (levelsFor(state).find(l => l.name === state.panel.referenceLevel)?.threshold || 0) : 0;
   const absence = withAbsences ? absentDays(state) : new Set();
@@ -121,8 +136,9 @@ export function simulate(state, scenario, withAbsences = true, options = {}) {
     const prev = rows.at(-1), level = levelAt(state, prev.xp), active = !absence.has(day);
     const reward = emptyReward(), taskReward = emptyReward(), questReward = emptyReward();
     if (active) {
-      reward.xp = scenario === 'panel' && state.panel.fixedXp !== null ? state.panel.fixedXp : base.xp * level.xpMultiplier + (drop?.xp || 0);
-      reward.coins = base.coins * level.coinMultiplier + (drop?.coins || 0);
+      const base = breakdown.reduce((total, row) => { const r = levelReward(row, level); for (const key of ['xp', 'coins', 'mmr']) total[key] += r[key]; return total; }, emptyReward());
+      reward.xp = scenario === 'panel' && state.panel.fixedXp !== null ? state.panel.fixedXp : base.xp + (drop?.xp || 0);
+      reward.coins = base.coins + (drop?.coins || 0);
       reward.mmr = base.mmr + (drop?.mmr || 0) + (state.settings.baseMmr ? level.baseMmr : 0);
       if (tasks !== 'off' && prev.xp >= state.settings.taskAccessXp) Object.assign(taskReward, taskExpectation(state, counts, tasks));
       progress.Follows += counts.follow;
@@ -188,6 +204,7 @@ export function validateState(state) {
   if (state.chests.claimsPerAttempt <= 0 || state.tickets.followPrice <= 0 || state.tickets.livePrice <= 0) errors.push('Preços e resgates por baú precisam ser maiores que zero.');
   if (!Number.isInteger(state.chests.claimsPerAttempt)) errors.push('Os resgates por tentativa de baú precisam ser inteiros.');
   if (state.tickets.vipDiscount > 1 || state.chests.chance > 1) errors.push('Descontos e chances devem estar entre 0% e 100%.');
+  if (state.tickets.followMinutes !== undefined && (!Number.isFinite(state.tickets.followMinutes) || state.tickets.followMinutes <= 0)) errors.push('A duração de referência do Follow precisa ser maior que zero.');
   if (state.settings.minutesPerClaim <= 0 || state.settings.hoursPerDay <= 0) errors.push('Intervalo de resgate e horas por dia precisam ser positivos.');
   if (!Array.isArray(state.idle.tiers) || state.idle.tiers.length !== 3) errors.push('Informe as três faixas de Idle.');
   const maxIdle = state.idle.tiers?.reduce((sum, tier) => sum + tier.hours, 0) || 0;
@@ -199,9 +216,18 @@ export function validateState(state) {
     for (const rarity of state.liveDrops.rarities) if (rarity.weight > 0 && !state.liveDrops.items.some(item => item.rarity === rarity.id && item.weight > 0)) errors.push(`Defina um item disponível para a raridade ${rarity.name}.`);
     const ids = state.liveDrops.items.map(item => item.id);
     if (new Set(ids).size !== ids.length || ids.some(id => !/^[a-z0-9-]+$/.test(id))) errors.push('Os IDs de itens precisam ser únicos e usar letras, números e hífen.');
-    for (const item of state.liveDrops.items) if (!state.liveDrops.rarities.some(r => r.id === item.rarity)) errors.push('Raridade de item inválida.');
+    for (const item of state.liveDrops.items) {
+      if (!state.liveDrops.rarities.some(r => r.id === item.rarity)) errors.push('Raridade de item inválida.');
+      if (item.price !== undefined && (!Number.isFinite(item.price) || item.price < 0 || !Number.isInteger(item.stock) || item.stock < 0 || typeof item.seller !== 'string')) errors.push('Confira preço, estoque inteiro e vendedor do catálogo.');
+    }
     for (const key of ['startingNormalChests', 'startingRareChests', 'startingEpicChests']) if (!Number.isInteger(state.playground[key])) errors.push('As quantidades iniciais de baús devem ser inteiras.');
-    for (const type of ['common', 'premium']) for (const row of state.roulette[type]) if (!['none', 'normal', 'rare', 'epic'].includes(row.chest)) errors.push('Tipo de baú da roleta inválido.');
+    for (const type of ['common', 'premium']) {
+      const rows = state.roulette[type];
+      if (!Array.isArray(rows) || rows.length < 1 || rows.length > 100) { errors.push('Cada roleta precisa ter de 1 a 100 opções.'); continue; }
+      if (!rows.some(row => ['normal', 'rare', 'epic'].includes(row.chest))) errors.push('Mantenha pelo menos uma opção de baú em cada roleta.');
+      for (const row of rows) if (typeof row.name !== 'string' || typeof row.label !== 'string' || !Number.isFinite(row.weight) || !Number.isFinite(row.coins)) errors.push('Confira rótulo, peso e moedas de cada opção da roleta.');
+    }
+    for (const type of ['common', 'premium']) for (const row of (state.roulette[type] || [])) if (!['none', 'normal', 'rare', 'epic'].includes(row.chest)) errors.push('Tipo de baú da roleta inválido.');
     if (state.chests.normalToRare < 1 || !Number.isInteger(state.chests.normalToRare) || state.chests.rareToLegendary < 1 || !Number.isInteger(state.chests.rareToLegendary)) errors.push('As quantidades para combinar baús devem ser inteiras e maiores que zero.');
     if (state.chests.rarities.some(row => row.common + row.rare + row.legendary <= 0)) errors.push('Cada baú precisa de pelo menos uma raridade de material com chance positiva.');
   }

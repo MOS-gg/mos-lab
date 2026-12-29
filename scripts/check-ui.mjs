@@ -62,7 +62,7 @@ try {
   assert.ok(await page.locator('.milestone-status.reached').count() > 0);
   assert.ok(await page.locator('.milestone-status.missed').count() > 0);
   await page.getByRole('button', { name: /Regras & economia/ }).click();
-  assert.equal(await page.locator('details').count(), 14);
+  assert.equal(await page.locator('details').count(), 15);
   for (const section of await page.locator('details').all()) {
     if (!await section.evaluate(node => node.open)) await section.locator('summary').click();
   }

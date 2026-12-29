@@ -16,7 +16,7 @@
     "idleHours": 8,
     "dropEnabled": true,
     "dropDay": 1,
-    "potion": "10% moedas",
+    "potion": "Nenhuma",
     "autoTasks": "off",
     "autoQuests": false,
     "profile": false,
@@ -51,7 +51,7 @@
       "id": "follow",
       "name": "Seguir",
       "xp": 30,
-      "coins": 18,
+      "coins": 10,
       "mmr": 6,
       "quantity": 10
     },
@@ -59,7 +59,7 @@
       "id": "watch",
       "name": "Assistir",
       "xp": 20,
-      "coins": 100,
+      "coins": 25,
       "mmr": 15,
       "quantity": 60
     },
@@ -75,7 +75,7 @@
       "id": "daily",
       "name": "Missão diária",
       "xp": 30,
-      "coins": 1000,
+      "coins": 250,
       "mmr": 200,
       "quantity": 1
     },
@@ -83,7 +83,7 @@
       "id": "ead",
       "name": "EAD",
       "xp": 50,
-      "coins": 100,
+      "coins": 25,
       "mmr": 40,
       "quantity": 1
     },
@@ -232,7 +232,7 @@
       "xp": 13,
       "coins": 12,
       "mmr": 13,
-      "normalChest": 0,
+      "normalChest": 0.25,
       "rareChest": 0
     },
     {
@@ -256,7 +256,7 @@
       "xp": 19,
       "coins": 15,
       "mmr": 19,
-      "normalChest": 0,
+      "normalChest": 0.5,
       "rareChest": 0
     },
     {
@@ -281,77 +281,77 @@
       "xp": 0,
       "coins": 0.1,
       "mmr": 0,
-      "uses": 30
+      "uses": 5
     },
     {
       "name": "20% moedas",
       "xp": 0,
       "coins": 0.2,
       "mmr": 0,
-      "uses": 30
+      "uses": 5
     },
     {
       "name": "30% moedas",
       "xp": 0,
       "coins": 0.3,
       "mmr": 0,
-      "uses": 30
+      "uses": 5
     },
     {
       "name": "2× moedas",
       "xp": 0,
       "coins": 1,
       "mmr": 0,
-      "uses": 30
+      "uses": 5
     },
     {
       "name": "10% XP",
       "xp": 0.1,
       "coins": 0,
       "mmr": 0,
-      "uses": 30
+      "uses": 5
     },
     {
       "name": "20% XP",
       "xp": 0.2,
       "coins": 0,
       "mmr": 0,
-      "uses": 30
+      "uses": 5
     },
     {
       "name": "30% XP",
       "xp": 0.3,
       "coins": 0,
       "mmr": 0,
-      "uses": 30
+      "uses": 5
     },
     {
       "name": "2× XP",
       "xp": 1,
       "coins": 0,
       "mmr": 0,
-      "uses": 30
+      "uses": 5
     },
     {
       "name": "20% MMR",
       "xp": 0,
       "coins": 0,
       "mmr": 0.2,
-      "uses": 30
+      "uses": 5
     },
     {
       "name": "30% MMR",
       "xp": 0,
       "coins": 0,
       "mmr": 0.3,
-      "uses": 30
+      "uses": 5
     },
     {
       "name": "2× MMR",
       "xp": 0,
       "coins": 0,
       "mmr": 1,
-      "uses": 30
+      "uses": 5
     }
   ],
   "taskboard": [
@@ -653,7 +653,8 @@
   "tickets": {
     "followPrice": 10,
     "livePrice": 100,
-    "vipDiscount": 0.3
+    "vipDiscount": 0.3,
+    "followMinutes": 1
   },
   "chests": {
     "claimsPerAttempt": 4,
@@ -663,20 +664,20 @@
     "rarities": [
       {
         "name": "Normal",
-        "common": 0.85,
-        "rare": 0.14,
-        "legendary": 0.01
+        "common": 0.8,
+        "rare": 0.15,
+        "legendary": 0.05
       },
       {
         "name": "Raro",
-        "common": 0.45,
-        "rare": 0.48,
-        "legendary": 0.07
+        "common": 0.4,
+        "rare": 0.5,
+        "legendary": 0.1
       },
       {
         "name": "Épico",
-        "common": 0.15,
-        "rare": 0.4,
+        "common": 0,
+        "rare": 0.55,
         "legendary": 0.45
       }
     ]
@@ -687,69 +688,87 @@
         "name": "Mamou",
         "weight": 3,
         "coins": 0,
-        "chest": "none"
+        "chest": "none",
+        "label": "Mamou!"
       },
       {
         "name": "100 moedas",
         "weight": 3,
         "coins": 100,
-        "chest": "none"
+        "chest": "none",
+        "label": ""
       },
       {
         "name": "150 moedas",
         "weight": 2,
         "coins": 150,
-        "chest": "none"
+        "chest": "none",
+        "label": ""
       },
       {
         "name": "300 moedas",
         "weight": 1,
         "coins": 300,
-        "chest": "none"
+        "chest": "none",
+        "label": ""
       },
       {
         "name": "500 moedas",
         "weight": 1,
         "coins": 500,
-        "chest": "none"
+        "chest": "none",
+        "label": ""
       },
       {
         "name": "Baú normal",
-        "weight": 2,
+        "weight": 3,
         "coins": 0,
-        "chest": "normal"
+        "chest": "normal",
+        "label": ""
       }
     ],
     "premium": [
       {
         "name": "10 mil",
-        "weight": 5,
-        "coins": 10000,
-        "chest": "none"
+        "weight": 0.5,
+        "coins": 0,
+        "chest": "none",
+        "label": "Mamou!"
       },
       {
         "name": "15 mil",
         "weight": 2,
-        "coins": 15000,
-        "chest": "none"
+        "coins": 1000,
+        "chest": "none",
+        "label": ""
       },
       {
         "name": "30 mil",
         "weight": 2,
-        "coins": 30000,
-        "chest": "none"
+        "coins": 1500,
+        "chest": "none",
+        "label": ""
       },
       {
         "name": "50 mil",
         "weight": 1,
-        "coins": 50000,
-        "chest": "none"
+        "coins": 3000,
+        "chest": "none",
+        "label": ""
       },
       {
         "name": "Baú raro",
-        "weight": 0.5,
+        "weight": 1.5,
         "coins": 0,
-        "chest": "rare"
+        "chest": "rare",
+        "label": ""
+      },
+      {
+        "name": "Novo prêmio",
+        "label": "",
+        "weight": 1,
+        "coins": 5000,
+        "chest": "none"
       }
     ]
   },
@@ -942,7 +961,10 @@
         "rarity": "common",
         "kind": "emoji",
         "symbol": "☕",
-        "weight": 1
+        "weight": 1,
+        "price": 250,
+        "stock": 999,
+        "seller": "MOS.gg"
       },
       {
         "id": "burger",
@@ -950,39 +972,54 @@
         "rarity": "common",
         "kind": "emoji",
         "symbol": "🍔",
-        "weight": 1
+        "weight": 1,
+        "price": 250,
+        "stock": 999,
+        "seller": "MOS.gg"
       },
       {
         "id": "red-heart",
-        "name": "Coração vermelho3",
+        "name": "Coração Vermelho",
         "rarity": "common",
         "kind": "emoji",
         "symbol": "❤️",
-        "weight": 1
+        "weight": 1,
+        "price": 250,
+        "stock": 999,
+        "seller": "MOS.gg"
       },
       {
         "id": "green-heart",
-        "name": "Coração verde",
+        "name": "Coração Verde",
         "rarity": "rare",
         "kind": "emoji",
         "symbol": "💚",
-        "weight": 1
+        "weight": 1,
+        "price": 500,
+        "stock": 999,
+        "seller": "MOS.gg"
       },
       {
         "id": "purple-heart",
-        "name": "Coração roxo",
+        "name": "Coração Roxo",
         "rarity": "rare",
         "kind": "emoji",
         "symbol": "💜",
-        "weight": 1
+        "weight": 1,
+        "price": 500,
+        "stock": 999,
+        "seller": "MOS.gg"
       },
       {
         "id": "medkit",
-        "name": "Medkit",
+        "name": "Cura",
         "rarity": "rare",
         "kind": "emoji",
         "symbol": "🩹",
-        "weight": 1
+        "weight": 1,
+        "price": 500,
+        "stock": 999,
+        "seller": "MOS.gg"
       },
       {
         "id": "energy",
@@ -990,7 +1027,10 @@
         "rarity": "epic",
         "kind": "emoji",
         "symbol": "⚡",
-        "weight": 1
+        "weight": 1,
+        "price": 1000,
+        "stock": 999,
+        "seller": "MOS.gg"
       },
       {
         "id": "water",
@@ -998,39 +1038,54 @@
         "rarity": "epic",
         "kind": "emoji",
         "symbol": "💧",
-        "weight": 1
+        "weight": 1,
+        "price": 1000,
+        "stock": 999,
+        "seller": "MOS.gg"
       },
       {
         "id": "diadora-white",
-        "name": "Hi-Playmaker Diadora White",
+        "name": "Hi-Playmaker Diadora white",
         "rarity": "legendary",
         "kind": "item",
         "symbol": "👟",
-        "weight": 1
+        "weight": 1,
+        "price": 2500,
+        "stock": 999,
+        "seller": "MOS.gg"
       },
       {
         "id": "diadora-mos",
-        "name": "Hi-Playmaker feat. MOS",
+        "name": "Hi-Playmaker Diadora feat. MOS",
         "rarity": "legendary",
         "kind": "item",
         "symbol": "👟",
-        "weight": 1
+        "weight": 1,
+        "price": 2500,
+        "stock": 999,
+        "seller": "MOS.gg"
       },
       {
         "id": "diadora-common",
-        "name": "Hi-Playmaker Comum",
+        "name": "Hi-Playmaker Diadora",
         "rarity": "legendary",
         "kind": "item",
         "symbol": "👟",
-        "weight": 1
+        "weight": 1,
+        "price": 2500,
+        "stock": 999,
+        "seller": "MOS.gg"
       },
       {
         "id": "diadora-black",
-        "name": "Hi-Playmaker Black",
+        "name": "Hi-Playmaker Diadora black&white",
         "rarity": "legendary",
         "kind": "item",
         "symbol": "👟",
-        "weight": 1
+        "weight": 1,
+        "price": 2500,
+        "stock": 999,
+        "seller": "MOS.gg"
       },
       {
         "id": "granblue",
@@ -1038,7 +1093,10 @@
         "rarity": "legendary",
         "kind": "item",
         "symbol": "🎮",
-        "weight": 1
+        "weight": 1,
+        "price": 2500,
+        "stock": 999,
+        "seller": "MOS.gg"
       }
     ]
   },
@@ -1047,7 +1105,7 @@
     "startingNormalChests": 4,
     "startingRareChests": 2,
     "startingEpicChests": 1,
-    "commonSpinCost": 100,
-    "premiumSpinCost": 1000
+    "commonSpinCost": 0,
+    "premiumSpinCost": 2000
   }
 }

@@ -3,7 +3,7 @@ import { fileURLToPath } from 'node:url';
 import { resolve } from 'node:path';
 import { validateState } from './src/engine.js';
 import { migrateState, sameShape } from './src/schema.js';
-import { newProfile, applyProfileAction } from './src/profile-engine.js';
+import { newProfile, applyProfileAction, migrateProfile } from './src/profile-engine.js';
 import { parseBackup } from './src/backup.js';
 
 const dataDirectory = process.env.MOS_DATA_DIR || fileURLToPath(new URL('./data/', import.meta.url));
@@ -23,7 +23,7 @@ async function atomicWrite(path, value) {
   await rename(path + '.tmp', path);
 }
 async function readProfile(state) {
-  try { return JSON.parse(await readFile(PROFILE_PATH, 'utf8')); }
+  try { return migrateProfile(JSON.parse(await readFile(PROFILE_PATH, 'utf8'))); }
   catch (error) { if (error.code !== 'ENOENT') throw error; const profile = newProfile(state); await atomicWrite(PROFILE_PATH, profile); return profile; }
 }
 
