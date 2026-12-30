@@ -56,8 +56,10 @@ export function migrateState(input) {
       if (entry) item.name = entry[0];
     }
     item.stock ??= 999;
-    item.seller ??= 'MOS.gg';
+    delete item.seller;
   }
+  const materialPrices = [100, 150, 200, 250, 600, 750, 900, 1000, 2000, 3000, 3500, 4000];
+  state.craft.forEach((item, index) => { item.price ??= materialPrices[index] ?? 500; });
   return state;
 }
 

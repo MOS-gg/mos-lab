@@ -23,19 +23,21 @@
     "emojiBuys": 0,
     "emojiDonations": 0,
     "distinctDonations": 0,
-    "absenceDays": 2,
+    "absenceDays": 8,
     "coinTestBase": 1000
   },
   "absence": {
-    "mode": "end",
+    "mode": "weekends",
     "perMonth": [
       null,
       null,
       null,
       null
     ],
-    "penalty": 0.02,
-    "manualDays": []
+    "penalty": 0.002,
+    "manualDays": [
+      16
+    ]
   },
   "settings": {
     "curve": "adjustable",
@@ -145,7 +147,7 @@
       "name": "Platina",
       "old": 35000,
       "season": 20000,
-      "adjustable": 60000,
+      "adjustable": 55500,
       "baseMmr": 60,
       "coinMultiplier": 1.4,
       "xpMultiplier": 1
@@ -154,7 +156,7 @@
       "name": "Diamante",
       "old": 75000,
       "season": 35000,
-      "adjustable": 82500,
+      "adjustable": 70000,
       "baseMmr": 70,
       "coinMultiplier": 1.5,
       "xpMultiplier": 1
@@ -163,7 +165,7 @@
       "name": "Mestre",
       "old": 150000,
       "season": 50000,
-      "adjustable": 100000,
+      "adjustable": 85500,
       "baseMmr": 80,
       "coinMultiplier": 1.6,
       "xpMultiplier": 1
@@ -172,7 +174,7 @@
       "name": "Desafiante",
       "old": 300000,
       "season": 70000,
-      "adjustable": 150000,
+      "adjustable": 140000,
       "baseMmr": 150,
       "coinMultiplier": 1.7,
       "xpMultiplier": 1

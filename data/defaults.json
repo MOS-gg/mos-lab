@@ -777,7 +777,8 @@
       "xpLegendary": 3,
       "mmrCommon": 3,
       "mmrRare": 3,
-      "mmrLegendary": 3
+      "mmrLegendary": 3,
+      "price": 100
     },
     {
       "name": "Pedra",
@@ -790,7 +791,8 @@
       "xpLegendary": 0,
       "mmrCommon": 1,
       "mmrRare": 0,
-      "mmrLegendary": 0
+      "mmrLegendary": 0,
+      "price": 150
     },
     {
       "name": "Cogumelo incomum",
@@ -803,7 +805,8 @@
       "xpLegendary": 0,
       "mmrCommon": 2,
       "mmrRare": 1,
-      "mmrLegendary": 0
+      "mmrLegendary": 0,
+      "price": 200
     },
     {
       "name": "Cristal do aventureiro",
@@ -816,7 +819,8 @@
       "xpLegendary": 1,
       "mmrCommon": 2,
       "mmrRare": 2,
-      "mmrLegendary": 1
+      "mmrLegendary": 1,
+      "price": 250
     },
     {
       "name": "Cristal de repetição",
@@ -829,7 +833,8 @@
       "xpLegendary": 2,
       "mmrCommon": 0,
       "mmrRare": 1,
-      "mmrLegendary": 2
+      "mmrLegendary": 2,
+      "price": 600
     },
     {
       "name": "Lírio da Lama Negra",
@@ -842,7 +847,8 @@
       "xpLegendary": 0,
       "mmrCommon": 0,
       "mmrRare": 0,
-      "mmrLegendary": 0
+      "mmrLegendary": 0,
+      "price": 750
     },
     {
       "name": "Cristal da opulência",
@@ -855,7 +861,8 @@
       "xpLegendary": 0,
       "mmrCommon": 0,
       "mmrRare": 0,
-      "mmrLegendary": 0
+      "mmrLegendary": 0,
+      "price": 900
     },
     {
       "name": "Cogumelo Arco-Íris",
@@ -868,7 +875,8 @@
       "xpLegendary": 0,
       "mmrCommon": 1,
       "mmrRare": 1,
-      "mmrLegendary": 0
+      "mmrLegendary": 0,
+      "price": 1000
     },
     {
       "name": "Essência obscura",
@@ -881,7 +889,8 @@
       "xpLegendary": 2,
       "mmrCommon": 0,
       "mmrRare": 1,
-      "mmrLegendary": 2
+      "mmrLegendary": 2,
+      "price": 2000
     },
     {
       "name": "Ovo de Dragão de Fogo",
@@ -894,7 +903,8 @@
       "xpLegendary": 0,
       "mmrCommon": 0,
       "mmrRare": 0,
-      "mmrLegendary": 0
+      "mmrLegendary": 0,
+      "price": 3000
     },
     {
       "name": "Ovo de Dragão Ancião",
@@ -907,7 +917,8 @@
       "xpLegendary": 1,
       "mmrCommon": 0,
       "mmrRare": 0,
-      "mmrLegendary": 0
+      "mmrLegendary": 0,
+      "price": 3500
     },
     {
       "name": "Ovo de Dragão do Gelo",
@@ -920,7 +931,8 @@
       "xpLegendary": 0,
       "mmrCommon": 0,
       "mmrRare": 0,
-      "mmrLegendary": 1
+      "mmrLegendary": 1,
+      "price": 4000
     }
   ],
   "liveDrops": {
@@ -956,8 +968,7 @@
         "symbol": "☕",
         "weight": 1,
         "price": 250,
-        "stock": 999,
-        "seller": "MOS.gg"
+        "stock": 999
       },
       {
         "id": "burger",
@@ -967,8 +978,7 @@
         "symbol": "🍔",
         "weight": 1,
         "price": 250,
-        "stock": 999,
-        "seller": "MOS.gg"
+        "stock": 999
       },
       {
         "id": "red-heart",
@@ -978,8 +988,7 @@
         "symbol": "❤️",
         "weight": 1,
         "price": 250,
-        "stock": 999,
-        "seller": "MOS.gg"
+        "stock": 999
       },
       {
         "id": "green-heart",
@@ -989,8 +998,7 @@
         "symbol": "💚",
         "weight": 1,
         "price": 500,
-        "stock": 999,
-        "seller": "MOS.gg"
+        "stock": 999
       },
       {
         "id": "purple-heart",
@@ -1000,8 +1008,7 @@
         "symbol": "💜",
         "weight": 1,
         "price": 500,
-        "stock": 999,
-        "seller": "MOS.gg"
+        "stock": 999
       },
       {
         "id": "medkit",
@@ -1011,8 +1018,7 @@
         "symbol": "🩹",
         "weight": 1,
         "price": 500,
-        "stock": 999,
-        "seller": "MOS.gg"
+        "stock": 999
       },
       {
         "id": "energy",
@@ -1022,8 +1028,7 @@
         "symbol": "⚡",
         "weight": 1,
         "price": 1000,
-        "stock": 999,
-        "seller": "MOS.gg"
+        "stock": 999
       },
       {
         "id": "water",
@@ -1033,8 +1038,7 @@
         "symbol": "💧",
         "weight": 1,
         "price": 1000,
-        "stock": 999,
-        "seller": "MOS.gg"
+        "stock": 999
       },
       {
         "id": "diadora-white",
@@ -1044,8 +1048,7 @@
         "symbol": "👟",
         "weight": 1,
         "price": 2500,
-        "stock": 999,
-        "seller": "MOS.gg"
+        "stock": 999
       },
       {
         "id": "diadora-mos",
@@ -1055,8 +1058,7 @@
         "symbol": "👟",
         "weight": 1,
         "price": 2500,
-        "stock": 999,
-        "seller": "MOS.gg"
+        "stock": 999
       },
       {
         "id": "diadora-common",
@@ -1066,8 +1068,7 @@
         "symbol": "👟",
         "weight": 1,
         "price": 2500,
-        "stock": 999,
-        "seller": "MOS.gg"
+        "stock": 999
       },
       {
         "id": "diadora-black",
@@ -1077,8 +1078,7 @@
         "symbol": "👟",
         "weight": 1,
         "price": 2500,
-        "stock": 999,
-        "seller": "MOS.gg"
+        "stock": 999
       },
       {
         "id": "granblue",
@@ -1088,8 +1088,7 @@
         "symbol": "🎮",
         "weight": 1,
         "price": 2500,
-        "stock": 999,
-        "seller": "MOS.gg"
+        "stock": 999
       }
     ]
   },

@@ -176,3 +176,5 @@ O importador atualiza os padrões e as referências de teste, preservando `state
 Os rótulos das roletas no Simulador, em Regras e no Perfil usam os valores atuais de moedas e baú.
 
 Roletas: comum grátis (0 moedas), sem limite no laboratório para testar probabilidades; premium começa em 2.000 moedas. Regras permite editar os dois custos, adicionar/remover opções (1–100 por roleta), editar rótulos e configurar peso, moedas e baú. Rótulos personalizados aparecem junto do prêmio real. Backups aceitam essas listas variáveis.
+
+Loja compacta reúne emojis, itens e os 12 materiais de craft, sem vendedor. Preços sugeridos dos materiais: comuns 100–250, raros 600–1.000 e lendários 2.000–4.000 moedas. Edite em Regras → Loja; os custos de referência das nove receitas atualizam junto. São referências de catálogo: não há compra ou desconto automático, e preços isolados não garantem equilíbrio monetário.

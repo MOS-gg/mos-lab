@@ -156,3 +156,14 @@ test('migração de regras antigas ajusta custos uma vez e preserva prêmios', (
   migrated.playground.premiumSpinCost=456;
   assert.equal(migrateState(migrated).playground.premiumSpinCost,456);
 });
+
+test('loja migra preços de craft sem vendedor e preserva valores editados no backup', () => {
+  const state=structuredClone(defaults);
+  state.craft.forEach(item=>delete item.price);
+  state.liveDrops.items.forEach(item=>item.seller='MOS.gg');
+  const migrated=migrateState(state);
+  assert.deepEqual(migrated.craft.map(item=>item.price),[100,150,200,250,600,750,900,1000,2000,3000,3500,4000]);
+  assert.ok(migrated.liveDrops.items.every(item=>!Object.hasOwn(item,'seller')));
+  migrated.craft[0].price=321;
+  assert.equal(parseBackup(createBackup(migrated,newProfile(migrated)),migrateState(defaults)).state.craft[0].price,321);
+});

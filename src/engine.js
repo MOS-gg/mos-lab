@@ -218,8 +218,9 @@ export function validateState(state) {
     if (new Set(ids).size !== ids.length || ids.some(id => !/^[a-z0-9-]+$/.test(id))) errors.push('Os IDs de itens precisam ser únicos e usar letras, números e hífen.');
     for (const item of state.liveDrops.items) {
       if (!state.liveDrops.rarities.some(r => r.id === item.rarity)) errors.push('Raridade de item inválida.');
-      if (item.price !== undefined && (!Number.isFinite(item.price) || item.price < 0 || !Number.isInteger(item.stock) || item.stock < 0 || typeof item.seller !== 'string')) errors.push('Confira preço, estoque inteiro e vendedor do catálogo.');
+      if (item.price !== undefined && (!Number.isFinite(item.price) || item.price < 0 || !Number.isInteger(item.stock) || item.stock < 0)) errors.push('Confira preço e estoque inteiro do catálogo.');
     }
+    for (const item of state.craft) if (item.price !== undefined && (!Number.isFinite(item.price) || item.price < 0)) errors.push('Use um preço válido para os materiais de craft.');
     for (const key of ['startingNormalChests', 'startingRareChests', 'startingEpicChests']) if (!Number.isInteger(state.playground[key])) errors.push('As quantidades iniciais de baús devem ser inteiras.');
     for (const type of ['common', 'premium']) {
       const rows = state.roulette[type];
